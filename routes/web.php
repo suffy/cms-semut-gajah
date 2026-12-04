@@ -157,6 +157,16 @@ Route::get('reminder-update/{version}', function ($version) {
     // dd("Running customer job successfully");
 });
 
+// Cek versi PHP & Laravel yang dipakai server (tanpa phpinfo agar konfigurasi tidak terekspos)
+Route::get('php-version', function () {
+    return response()->json([
+        'status'          => 'success',
+        'php_version'     => PHP_VERSION,
+        'php_sapi'        => PHP_SAPI,
+        'laravel_version' => app()->version(),
+    ]);
+});
+
 Route::get('customer-binaan-daily', function () {
     \Artisan::call('customerbinaan:daily');
 
