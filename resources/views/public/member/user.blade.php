@@ -13,7 +13,7 @@
                 @if($user->photo=="")
                 <img src="{{asset('user-photo.png')}}" class="img-fluid">
                 @else
-                <img src="{{asset($user->photo)}}" class="img-fluid">
+                <img src="{{asset($user->photo ?? '')}}" class="img-fluid">
                 @endif
                 <div class="status-user">
                     <hr>
@@ -86,7 +86,7 @@
                         @if($user->photo=="")
                         <img class="img-thumbnail" id="photo" src="{{asset('user-photo.jpg')}}" style="margin: 10px 0; display: block">
                         @else
-                        <img class="img-thumbnail" id="photo" src="{{asset($user->photo)}}" style=" max-width: 150px; margin: 10px 0; display: block">
+                        <img class="img-thumbnail" id="photo" src="{{asset($user->photo ?? '')}}" style=" max-width: 150px; margin: 10px 0; display: block">
                         @endif
                         <br>
                         <input type="file" class="form-control" name="photo">

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class ProductAvailability extends Model
 {
-    protected $dates =['deleted_at'];
+    protected $casts = ['deleted_at' => 'datetime'];
 
     protected $table = "product_availability";
     protected $guarded = [];

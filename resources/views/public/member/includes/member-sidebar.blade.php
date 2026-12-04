@@ -10,10 +10,10 @@
         @if($user->photo=="")
         <img class="img-fluid" id="photo" src="{{asset('user-photo.png')}}">
         @else
-        <img class="img-fluid" id="photo" src="{{asset($user->photo)}}">
+        <img class="img-fluid" id="photo" src="{{asset($user->photo ?? '')}}">
         @endif
         <div class="profile-name">
-            <h5>{{ ucwords($user->name) }}</h5>
+            <h5>{{ ucwords($user->name ?? '') }}</h5>
         </div>
 
     </div>

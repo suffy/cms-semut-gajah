@@ -4,7 +4,7 @@
         <td>{{$row->title}}</td>
         {{-- <td>{{$row->image}}</td> --}}
         <td>
-            <img class="img img-responsive" id="icon" src="{{asset($row->image)}}" width="100px">
+            <img class="img img-responsive" id="icon" src="{{asset($row->image ?? '')}}" width="100px">
         </td>
         <td>{!! $row->description !!}</td>
         <td>

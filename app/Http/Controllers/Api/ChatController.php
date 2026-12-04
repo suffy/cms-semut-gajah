@@ -12,17 +12,18 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
-use LaravelFCM\Facades\FCM;
-use LaravelFCM\Message\OptionsBuilder;
-use LaravelFCM\Message\PayloadDataBuilder;
-use LaravelFCM\Message\PayloadNotificationBuilder;
-use Tymon\JWTAuth\Exceptions\JWTException;
-use Tymon\JWTAuth\Exceptions\TokenExpiredException;
-use Tymon\JWTAuth\Exceptions\TokenInvalidException;
-use Tymon\JWTAuth\Facades\JWTAuth;
+use App\Support\Fcm\FCM;
+use App\Support\Fcm\OptionsBuilder;
+use App\Support\Fcm\PayloadDataBuilder;
+use App\Support\Fcm\PayloadNotificationBuilder;
+use PHPOpenSourceSaver\JWTAuth\Exceptions\JWTException;
+use PHPOpenSourceSaver\JWTAuth\Exceptions\TokenExpiredException;
+use PHPOpenSourceSaver\JWTAuth\Exceptions\TokenInvalidException;
+use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 
 class ChatController extends Controller
 {
+    public $mappingSite;
     protected $users, $chats, $logs;
 
     public function __construct(Chat $chat, User $user, Log $log, MappingSite $mappingSite)
@@ -228,7 +229,6 @@ class ChatController extends Controller
                         'message'   => $message_send
                     ));
                     $results = json_decode(curl_exec($curlHandle), true);
-                    curl_close($curlHandle);
                 }
 
                 return response()->json([
@@ -300,7 +300,6 @@ class ChatController extends Controller
                         'message'   => $message_send
                     ));
                     $results = json_decode(curl_exec($curlHandle), true);
-                    curl_close($curlHandle);
                 }
         
                 return response()->json([

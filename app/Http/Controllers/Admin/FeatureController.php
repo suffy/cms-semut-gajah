@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use App\Feature;
 use App\Menu;
-use Intervention\Image\ImageManagerStatic as InterImage;
+use Intervention\Image\Laravel\Facades\Image as InterImage;
 
 class FeatureController extends Controller
 {
@@ -72,8 +72,8 @@ class FeatureController extends Controller
 
             $newName = "feature" . date('YmdHis') . "." . $ext;
 
-            $image_resize = InterImage::make($file->getRealPath());
-            $image_resize->save(('images/' . $newName));
+            $image_resize = InterImage::read($file->getRealPath());
+            $image_resize->save(('images/' . $newName), quality: 90);
             $user->icon = $newName;
             $user->save();
 
@@ -161,8 +161,8 @@ class FeatureController extends Controller
 
                 $newName = "feature" . date('YmdHis') . "." . $ext;
 
-                $image_resize = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/' . $newName));
+                $image_resize = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/' . $newName), quality: 90);
                 $article->icon = $newName;
                 $article->save();
 

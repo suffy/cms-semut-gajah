@@ -46,8 +46,8 @@
                                                 </div>
                                             @else
                                                 <div>
-                                                    <a class="example-image-link" href="{{asset($helpCategory->icon)}}"  data-lightbox="example-set">
-                                                        <img class="example-image img-fluid mt-1 mb-1" src="{{asset($helpCategory->icon)}}" alt="" style="width: 50px; height: 50px; object-fit: cover; box-shadow: 2px 2px 8px 2px #838383;"/>
+                                                    <a class="example-image-link" href="{{asset($helpCategory->icon ?? '')}}"  data-lightbox="example-set">
+                                                        <img class="example-image img-fluid mt-1 mb-1" src="{{asset($helpCategory->icon ?? '')}}" alt="" style="width: 50px; height: 50px; object-fit: cover; box-shadow: 2px 2px 8px 2px #838383;"/>
                                                     </a>
                                                 </div>
                                             @endif
@@ -65,7 +65,7 @@
                                                 data-status="{{$helpCategory->status}}"
                                                 data-description="{{$helpCategory->description}}"
                                                 data-action="{{url($account_role . '/help-categories/').'/'.$helpCategory->id}}"
-                                                data-icon="{{asset($helpCategory->icon)}}">Edit</a>
+                                                data-icon="{{asset($helpCategory->icon ?? '')}}">Edit</a>
                                             <form method="post" enctype="multipart/form-data" action="{{url($account_role . '/help-categories/'.$helpCategory->id)}}">
                                                 @csrf
                                                 @method('delete')

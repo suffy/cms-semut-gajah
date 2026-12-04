@@ -11,7 +11,7 @@
         <div class="content-body">
             <div class="row">
                 <div class="col-md-2">
-                    <img src="{{asset($category->icon)}}" class="img-fluid">
+                    <img src="{{asset($category->icon ?? '')}}" class="img-fluid">
                 </div>
                 <div class="col-md-10">
                     <h3>{{$category->name}}</h3>
@@ -23,7 +23,7 @@
                     data-status="{{$category->status}}"
                     data-description="{{$category->description}}"
                     data-action="{{url('admin/categories/').'/'.$category->id}}"
-                    data-icon="{{asset($category->icon)}}">Edit</a>    
+                    data-icon="{{asset($category->icon ?? '')}}">Edit</a>    
                     <a href="{{url('category/'.$category->slug)}}" class="btn btn-blue btn-sm" target="_blank">Preview</a>         
                 </div>
             </div>
@@ -64,7 +64,7 @@
                                 <tr>
                                     <td>
                                     @if($row->icon!==null)
-                                        <img src="{{asset($row->icon)}}" class="img-fluid" style="max-width: 70px">
+                                        <img src="{{asset($row->icon ?? '')}}" class="img-fluid" style="max-width: 70px">
                                     @endif
                                     </td>
                                     <td>{{$row->name}}</td>

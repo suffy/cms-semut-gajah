@@ -3,11 +3,9 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
-use Staudenmeir\EloquentEagerLimit\HasEagerLimit;
 
 class PromoSku extends Model
 {
-    use HasEagerLimit;
     protected $table = "promo_skus";
     protected $guarded = [];
 

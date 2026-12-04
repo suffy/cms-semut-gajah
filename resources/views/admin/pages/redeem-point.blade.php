@@ -50,7 +50,7 @@
                                             {{-- <iframe src="{{ $row->image }}" width="100" allow="autoplay"></iframe> --}}
                                             <img src="{{ $row->image }}" width="75px">
                                         @elseif (file_exists( public_path() . $row->image))
-                                            <img src="{{asset($row->image)}}" width="75px">
+                                            <img src="{{asset($row->image ?? '')}}" width="75px">
                                         @endif
                                     </td>
                                     <td class="align-middle text-center">{{$row->kodeprod}}</td>

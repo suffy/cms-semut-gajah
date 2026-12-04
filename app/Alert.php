@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Alert extends Model
 {
     use SoftDeletes;
-    protected $dates    =   ['deleted_at'];
+    protected $casts = ['deleted_at' => 'datetime'];
     protected $guarded  =   [];
 
     public function user()

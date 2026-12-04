@@ -15,7 +15,7 @@
 
                 <form method="post" action="{{url('admin/images/'.$image->id)}}" enctype="multipart/form-data">
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <img src="{{asset($image->path)}}" class="img-fluid">
+                        <img src="{{asset($image->path ?? '')}}" class="img-fluid">
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         @csrf

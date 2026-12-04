@@ -11,6 +11,7 @@ use App\Product;
 
 class RecapCustomerController extends Controller
 {
+    public $orderDetail;
     protected $orders, $products;
     public function __construct(Order $orders, OrderDetail $orderDetail, Product $products)
     {

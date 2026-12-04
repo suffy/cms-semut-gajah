@@ -90,7 +90,7 @@
                                     <div class="product mb-2">
                                         <div class="row">
                                             <div class="col-md-12 col-sm-12 col-xs-12">
-                                                <img src="{{ asset($item->image) }}" alt="" class="w-100 p-1" style="border: solid 1px lightgray;">
+                                                <img src="{{ asset($item->image ?? '') }}" alt="" class="w-100 p-1" style="border: solid 1px lightgray;">
                                             </div>
                                             <div class="col-md-12 col-sm-12 col-xs-12">
                                                 <h5 style="color: #000000; font-size: 11pt; margin-top: 10px">{{ $item->name }}<h5>

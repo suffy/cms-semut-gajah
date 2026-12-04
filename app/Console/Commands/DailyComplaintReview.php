@@ -9,6 +9,8 @@ use Carbon\Carbon;
 
 class DailyComplaintReview extends Command
 {
+    public $order;
+    public $log;
     /**
      * The name and signature of the console command.
      *

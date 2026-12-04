@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\Http;
 
 class DailyCustomerRegister extends Command
 {
+    public $users;
+    public $userAddress;
+    public $mappingSites;
     /**
      * The name and signature of the console command.
      *

@@ -10,6 +10,8 @@ use App\ShoppingCart;
 
 class DailyPromo extends Command
 {
+    public $logs;
+    public $shoppingCarts;
     protected $promo, $log, $shoppingCart;
     /**
      * The name and signature of the console command.

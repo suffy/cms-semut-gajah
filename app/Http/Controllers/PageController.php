@@ -263,7 +263,7 @@ class PageController extends Controller
     public function blog(Request $request){
         //logic pencarian judul
         // $valsearch = $request->input('search');
-        $valsearch = preg_replace('/[^A-Za-z0-9 ]/', '', $request->input('search'));
+        $valsearch = preg_replace('/[^A-Za-z0-9 ]/', '', (string) $request->input('search'));
         if($valsearch==""||$valsearch=="0"){
             $q_search = "";
         }else{
@@ -358,7 +358,6 @@ class PageController extends Controller
         $response = curl_exec($curl);
         $err = curl_error($curl);
 
-        curl_close($curl);
 
         if ($err) {
             return "cURL Error #:" . $err;

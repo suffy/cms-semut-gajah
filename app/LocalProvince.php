@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class LocalProvince extends Model
 {
     // use SoftDeletes;
-    protected $dates =['deleted_at'];
+    protected $casts = ['deleted_at' => 'datetime'];
 
     protected $table = "tb_ro_provinces";
     protected $guarded = [];

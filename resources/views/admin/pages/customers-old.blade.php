@@ -71,8 +71,8 @@
                                         <td width="50px">{{$no}}</td>
                                         <td>{{$u->name}}</td>
                                         <td>{{$u->email}}</td>
-                                        <td>{{ Carbon\Carbon::parse($u->created_at)->formatLocalized('%A, %d %B %Y %H:%I:%S')}}</td>
-                                        <td>@if(isset($u->last_login)){{ Carbon\Carbon::parse($u->last_login)->formatLocalized('%A, %d %B %Y %H:%I:%S')}}@else new account @endif</td>
+                                        <td>{{ Carbon\Carbon::parse($u->created_at)->format('l, d F Y H:h:s')}}</td>
+                                        <td>@if(isset($u->last_login)){{ Carbon\Carbon::parse($u->last_login)->format('l, d F Y H:h:s')}}@else new account @endif</td>
                                         <td>
                                             @php $count = App\Order::where('customer_id', $u->id)->count(); @endphp
                                             {{$count}}

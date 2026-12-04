@@ -15,10 +15,12 @@ use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
-use Intervention\Image\ImageManagerStatic as Image;
+use Intervention\Image\Laravel\Facades\Image as Image;
 
 class OffersController extends Controller
 {
+    public $penawaranItem;
+    public $product;
     protected $penawaran;
 
     public function __construct(Penawaran $penawaran, PenawaranItem $penawaranItem, Product $product)
@@ -65,8 +67,8 @@ class OffersController extends Controller
                     unlink($penawaran->icon); //menghapus file lama
                 }
 
-                $image_resize = Image::make($file->getRealPath());
-                $image_resize->save(public_path('images/' . $newName));
+                $image_resize = Image::read($file->getRealPath());
+                $image_resize->save(public_path('images/' . $newName), quality: 90);
                 $penawaran->icon = 'images/' . $newName;
         } 
         
@@ -106,8 +108,8 @@ class OffersController extends Controller
                     unlink($penawaran->icon); //menghapus file lama
                 }
 
-                $image_resize = Image::make($file->getRealPath());
-                $image_resize->save(public_path('images/' . $newName));
+                $image_resize = Image::read($file->getRealPath());
+                $image_resize->save(public_path('images/' . $newName), quality: 90);
                 $penawaran->icon = 'images/' . $newName;
         } 
         

@@ -4,6 +4,7 @@ namespace App\Imports;
 
 use App\Product;
 use App\ProductPrice;
+use Illuminate\Database\Eloquent\Model;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 
@@ -14,7 +15,7 @@ class ProductsImport implements ToModel, WithHeadingRow
     *
     * @return \Illuminate\Database\Eloquent\Model|null
     */
-    public function model(array $row)
+    public function model(array $row): Model|array|null
     {
         Product::updateOrCreate(
             ['id'                       => @$row['productid']],
@@ -60,6 +61,8 @@ class ProductsImport implements ToModel, WithHeadingRow
             // 'price_promo'   =>  @$row['price_promo']
             ]
         );
+
+        return null;
     }
 
     public function headingRow(): int

@@ -108,7 +108,7 @@
                                             <b>Alamat</b>
                                         </div>
                                         <div class="col-sm-8">
-                                            : {{ ucwords($order->address) }}, {{ ucwords($order->kelurahan) }}, {{ ucwords($order->kecamatan) }}, {{ ucwords($order->kota) }}, {{ ucwords($order->provinsi) }} {{ $order->kode_pos }}
+                                            : {{ ucwords($order->address ?? '') }}, {{ ucwords($order->kelurahan ?? '') }}, {{ ucwords($order->kecamatan ?? '') }}, {{ ucwords($order->kota ?? '') }}, {{ ucwords($order->provinsi ?? '') }} {{ $order->kode_pos }}
                                         </div>
                                     </label>
 
@@ -560,15 +560,15 @@
                                                 <div class="clearfix"></div>
                                                 <!-- Countdown dashboard end -->
                                                     @if($order->status==2 && $order->payment_link!="")
-                                                        <img src="{{asset($order->payment_link)}}" class="img-fluid" style="max-width: 200px; margin-bottom: 10px">
+                                                        <img src="{{asset($order->payment_link ?? '')}}" class="img-fluid" style="max-width: 200px; margin-bottom: 10px">
                                                         <br>
                                                         <h6><span class="status status-success">Transaksi sudah dibayar </span></h6>
-                                                        <a href="{{asset($order->payment_link)}}" target="_blank">Lihat detail</a>
+                                                        <a href="{{asset($order->payment_link ?? '')}}" target="_blank">Lihat detail</a>
                                                     @endif
                                                     @if($order->status==7)
-                                                        <img src="{{asset($order->payment_link)}}" class="img-fluid" style="max-width: 200px; margin-bottom: 10px">
+                                                        <img src="{{asset($order->payment_link ?? '')}}" class="img-fluid" style="max-width: 200px; margin-bottom: 10px">
                                                         <h6><span class="status status-success">Transaksi sudah dibayar </span></h6>
-                                                        <a href="{{asset($order->payment_link)}}" target="_blank">Lihat detail</a>
+                                                        <a href="{{asset($order->payment_link ?? '')}}" target="_blank">Lihat detail</a>
                                                     @endif
                                         </div>
                                     </div>

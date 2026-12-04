@@ -8,7 +8,7 @@ class SocialMedia extends Model
 
 {
 
-    protected $dates =['deleted_at'];
+    protected $casts = ['deleted_at' => 'datetime'];
 
     protected $table = "social_media";
     protected $guarded = [];

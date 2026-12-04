@@ -11,10 +11,10 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use LaravelFCM\Message\OptionsBuilder;
-use LaravelFCM\Message\PayloadDataBuilder;
-use LaravelFCM\Message\PayloadNotificationBuilder;
-use FCM;
+use App\Support\Fcm\OptionsBuilder;
+use App\Support\Fcm\PayloadDataBuilder;
+use App\Support\Fcm\PayloadNotificationBuilder;
+use App\Support\Fcm\FCM;
 
 class ChatController extends Controller
 {

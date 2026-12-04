@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Hash;
 
 class DailySite extends Command
 {
+    public $user;
     protected $mappingSites, $log;
     /**
      * The name and signature of the console command.

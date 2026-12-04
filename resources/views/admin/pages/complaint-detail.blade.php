@@ -24,7 +24,7 @@
                         <img src="{{asset('images/no-photo.jpg')}}" class="img-fluid">
                     @else
                         <h3>{{ $product_complaint->product->name }}</h3>
-                        <img src="{{ asset($product_complaint->product->image) }}" class="img-fluid" width="50" height="50">
+                        <img src="{{ asset($product_complaint->product->image ?? '') }}" class="img-fluid" width="50" height="50">
                     @endif
                 </div>
                 <div class="col-md-4">
@@ -38,22 +38,22 @@
                                 
                                 @foreach ($complaint->complaint_file as $complaint_file)
                                     @if ($complaint_file->file_1 != null)
-                                        <a href="{{ asset($complaint_file->file_1) }}" target="_blank">
-                                            <img src="{{ asset($complaint_file->file_1) }}" alt="file" width="100">
+                                        <a href="{{ asset($complaint_file->file_1 ?? '') }}" target="_blank">
+                                            <img src="{{ asset($complaint_file->file_1 ?? '') }}" alt="file" width="100">
                                         </a>
                                     @endif
                                     @if ($complaint_file->file_2 != null)
-                                        <a href="{{ asset($complaint_file->file_2) }}" target="_blank">
-                                            <img src="{{ asset($complaint_file->file_2) }}" alt="file" width="100">
+                                        <a href="{{ asset($complaint_file->file_2 ?? '') }}" target="_blank">
+                                            <img src="{{ asset($complaint_file->file_2 ?? '') }}" alt="file" width="100">
                                         </a>
                                     @endif
                                     @if ($complaint_file->file_3 != null)
-                                        <a href="{{ asset($complaint_file->file_3) }}" target="_blank">
-                                            <img src="{{ asset($complaint_file->file_3) }}" alt="file" width="100">
+                                        <a href="{{ asset($complaint_file->file_3 ?? '') }}" target="_blank">
+                                            <img src="{{ asset($complaint_file->file_3 ?? '') }}" alt="file" width="100">
                                         </a>
                                     @endif
                                     @if ($complaint_file->file_4 != null)
-                                        <a href="{{ asset($complaint_file->file_4) }}" download>download video</a>
+                                        <a href="{{ asset($complaint_file->file_4 ?? '') }}" download>download video</a>
                                     @endif
                                 @endforeach
                             </div>

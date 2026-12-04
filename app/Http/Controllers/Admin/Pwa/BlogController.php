@@ -14,7 +14,7 @@ class BlogController extends Controller
     public function __construct(Blog $blogs, Log $logs)
     {
         $this->blogs = $blogs;
-        $this->$logs = $logs;
+        $this->logs = $logs;
     }
 
     public function index()

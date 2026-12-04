@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Image;
-use Intervention\Image\ImageManagerStatic as InterImage;
+use Intervention\Image\Laravel\Facades\Image as InterImage;
 
 class ImageController extends Controller
 {
@@ -49,11 +49,9 @@ class ImageController extends Controller
 
             $newName = "img-".date('Y-m-d-His')."-".strtolower(str_replace(" ","-",$request->input('name'))) . "." . $ext;
 
-            $image_resize = InterImage::make($file->getRealPath());
-            $image_resize->resize(1366, null, function ($constraint) {
-                $constraint->aspectRatio();
-            });
-            $image_resize->save(('images/' .$newName));
+            $image_resize = InterImage::read($file->getRealPath());
+            $image_resize->scale(width: 1366);
+            $image_resize->save(('images/' .$newName), quality: 90);
 
             $user = Image::create([
                 'description' => $request->input('img_desc'),
@@ -90,11 +88,9 @@ class ImageController extends Controller
 
             $newName = "img-".date('Y-m-d-His')."-".strtolower(str_replace(" ","-",$request->input('name'))) . "." . $ext;
 
-            $image_resize = InterImage::make($file->getRealPath());
-            $image_resize->resize(1366, null, function ($constraint) {
-                $constraint->aspectRatio();
-            });
-            $image_resize->save(('images/' .$newName));
+            $image_resize = InterImage::read($file->getRealPath());
+            $image_resize->scale(width: 1366);
+            $image_resize->save(('images/' .$newName), quality: 90);
 
             $user = Image::create([
                 'description' => $request->input('img_desc'),

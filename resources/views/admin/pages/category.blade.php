@@ -47,8 +47,8 @@
                                                 </div>
                                             @else
                                                 <div>
-                                                    <a class="example-image-link" href="{{asset($doc->icon)}}"  data-lightbox="example-set">
-                                                        <img class="example-image img-fluid mt-1 mb-1" src="{{asset($doc->icon)}}" alt="" style="width: 50px; height: 50px; object-fit: cover; box-shadow: 2px 2px 8px 2px #838383;"/>
+                                                    <a class="example-image-link" href="{{asset($doc->icon ?? '')}}"  data-lightbox="example-set">
+                                                        <img class="example-image img-fluid mt-1 mb-1" src="{{asset($doc->icon ?? '')}}" alt="" style="width: 50px; height: 50px; object-fit: cover; box-shadow: 2px 2px 8px 2px #838383;"/>
                                                     </a>
                                                 </div>
                                             @endif
@@ -74,7 +74,7 @@
                                                 data-status="{{$doc->status}}"
                                                 data-description="{{$doc->description}}"
                                                 data-action="{{url($account_role . '/categories/').'/'.$doc->id}}"
-                                                data-icon="{{asset($doc->icon)}}">Edit</a>
+                                                data-icon="{{asset($doc->icon ?? '')}}">Edit</a>
                                             <form method="post" enctype="multipart/form-data" action="{{url('admin/categories/'.$doc->id)}}">
                                                 @csrf
                                                 @method('delete')

@@ -130,7 +130,7 @@ $user = Auth::user();
                                         @if($row->product)
                                         <div class="row">
                                             <div class="col-2">
-                                                <img src="{{ asset($row->product->image) }}" alt=""  style="border: solid 1px #ddd;" class="img-fluid">
+                                                <img src="{{ asset($row->product->image ?? '') }}" alt=""  style="border: solid 1px #ddd;" class="img-fluid">
                                             </div>
                                             <div class="col-8">
                                                 <p>{{$row->product->name}}<br>
@@ -292,15 +292,15 @@ $user = Auth::user();
                                                 <!-- Countdown dashboard end -->
 
                                                     @if($order->status==2 && $order->payment_link!="")
-                                                        <img src="{{asset($order->payment_link)}}" class="img-fluid" style="max-width: 200px; margin-bottom: 10px">
+                                                        <img src="{{asset($order->payment_link ?? '')}}" class="img-fluid" style="max-width: 200px; margin-bottom: 10px">
                                                         <br>
                                                         <h6><span class="status status-success">Transaksi sudah dibayar </span></h6>
-                                                        <a href="{{asset($order->payment_link)}}" target="_blank">Lihat detail</a>
+                                                        <a href="{{asset($order->payment_link ?? '')}}" target="_blank">Lihat detail</a>
                                                     @endif
                                                     @if($order->status==7)
-                                                        <img src="{{asset($order->payment_link)}}" class="img-fluid" style="max-width: 200px; margin-bottom: 10px">
+                                                        <img src="{{asset($order->payment_link ?? '')}}" class="img-fluid" style="max-width: 200px; margin-bottom: 10px">
                                                         <h6><span class="status status-success">Transaksi sudah dibayar </span></h6>
-                                                        <a href="{{asset($order->payment_link)}}" target="_blank">Lihat detail</a>
+                                                        <a href="{{asset($order->payment_link ?? '')}}" target="_blank">Lihat detail</a>
                                                     @endif
                                         </div>
 

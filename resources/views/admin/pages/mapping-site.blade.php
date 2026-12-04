@@ -60,7 +60,7 @@
                                     <td>{{ $mappingSite->sub }}</td>
                                     <td>{{ $mappingSite->status_ho }}</td>
                                     <td>{{ $mappingSite->telp_wa }}</td>
-                                    <td>Rp. {{ number_format($mappingSite->min_transaction, 2, ',', '.') }}</td>
+                                    <td>Rp. {{ number_format($mappingSite->min_transaction ?? 0, 2, ',', '.') }}</td>
                                     <td><a href="javascript:void(0)"
                                             class="btn btn-green btn-sm btn-edit-mapping-site mx-1" data-toggle="modal"
                                             data-target="#editMappingSite" data-id="{{ $mappingSite->id }}"
@@ -68,7 +68,7 @@
                                             data-site-name="{{ $mappingSite->site_name }}"
                                             data-name="{{ $mappingSite->name }}"
                                             data-action="{{url('manager/mapping-site/'). '/' .$mappingSite->id}}"
-                                            data-icon="{{asset($mappingSite->icon)}}">Edit</a></td>
+                                            data-icon="{{asset($mappingSite->icon ?? '')}}">Edit</a></td>
                                     {{-- <td class="text-center">
                                             <div style="display: inline-flex;">
                                                 <a href="javascript:void(0)" 
@@ -79,7 +79,7 @@
                                     data-site-name="{{ $mappingSite->site_name }}"
                                     data-name="{{ $mappingSite->name }}"
                                     data-action="{{url('manager/mapping-site/'). '/' .$mappingSite->id}}"
-                                    data-icon="{{asset($mappingSite->icon)}}">Edit</a>
+                                    data-icon="{{asset($mappingSite->icon ?? '')}}">Edit</a>
                                     <form method="post" enctype="multipart/form-data"
                                         action="{{url('manager/mapping-site/'.$mappingSite->id)}}">
                                         @csrf

@@ -20,7 +20,7 @@
                                     @foreach ($category_list as $item)
                                         
                                         <a href="{{ url('products/category', $item->slug) }}" class="input-category">
-                                            {{ ucwords($item->name) }}
+                                            {{ ucwords($item->name ?? '') }}
                                             <span class="pull-right">
                                                 {{count($item->product)}}
                                             </span>
@@ -57,7 +57,7 @@
                                     <div class="product mb-2">
                                         <div class="row">
                                             <div class="col-4">
-                                                <img src="{{ asset($item->image) }}" alt="" class="w-100 p-1" style="border: solid 1px lightgray;">
+                                                <img src="{{ asset($item->image ?? '') }}" alt="" class="w-100 p-1" style="border: solid 1px lightgray;">
                                             </div>
                                             <div class="col-8 fs-8">
                                                 {{ $item->name }} <br>
@@ -146,7 +146,7 @@
                                 @endif
                                 <div class="box-description">
                                 <a href="{{ url('products', $item->slug) }}">
-                                <img src="{{ asset($item->image) }}" alt="" class="w-100 book-img">
+                                <img src="{{ asset($item->image ?? '') }}" alt="" class="w-100 book-img">
                                 <div class="book-title-box">
                                     <div class="book-title">
                                         {{ $item->name }}

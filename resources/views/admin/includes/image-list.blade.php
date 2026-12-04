@@ -3,9 +3,9 @@
     <div class="row">
         @foreach($images as $gallery)
         <div class="col-md-4 col-sm-4 ">
-            <div class="box-border" style="background-image: url({{asset($gallery->path)}}); background-size: cover; background-position: center center; height: 100px;">
+            <div class="box-border" style="background-image: url({{asset($gallery->path ?? '')}}); background-size: cover; background-position: center center; height: 100px;">
                 <div class="action-button">
-                    <a href="javascript:void(0)" class="btn add-image-to-text" data-value="{{asset($gallery->path)}}"><i class="fa fa-plus"></i></a>
+                    <a href="javascript:void(0)" class="btn add-image-to-text" data-value="{{asset($gallery->path ?? '')}}"><i class="fa fa-plus"></i></a>
                 </div>
             </div>
         </div>

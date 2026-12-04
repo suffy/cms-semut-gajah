@@ -41,7 +41,7 @@
                                     <tr>
                                         <td>{{$no++}}</td>
                                         <td>
-                                            <div class="image-outer" style="background-image: url({{asset($art->featured_image)}}); background-size: cover; background-position: center center">
+                                            <div class="image-outer" style="background-image: url({{asset($art->featured_image ?? '')}}); background-size: cover; background-position: center center">
                                             </div>
                                         </td>
                                         <td>{{$art->title}}</td>

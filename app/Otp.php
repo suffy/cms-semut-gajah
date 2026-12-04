@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Otp extends Model
 {
-    protected $dates =['created_at', 'updated_at', 'verified_at', 'valid_until'];
+    protected $casts = ['verified_at' => 'datetime', 'valid_until' => 'datetime'];
     
     protected $table = 'otp';
     protected $guarded = [];

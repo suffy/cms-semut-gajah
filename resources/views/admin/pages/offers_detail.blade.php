@@ -11,7 +11,7 @@
         <div class="card-body">
             <div class="row">
                 <div class="col-md-4 col-sm-4 col-xs-4">
-                  <img src="{{asset($penawaran->icon)}}" class="img-fluid" style="max-width: 400px">
+                  <img src="{{asset($penawaran->icon ?? '')}}" class="img-fluid" style="max-width: 400px">
                 </div>  
 
                 <div class="col-md-4 col-sm-4 col-xs-4">

@@ -82,7 +82,6 @@ class DailyNotificationVerification extends Command
                             'message' => $message
                         ));
                         json_decode(curl_exec($curlHandle), true);
-                        curl_close($curlHandle); 
 
                         $this->notifVerif->where('user_id', $row->user_id)->update([
                             'status' => 1,

@@ -14,7 +14,7 @@ use App\Order;
 use App\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Carbon;
-use Intervention\Image\ImageManagerStatic as InterImage;
+use Intervention\Image\Laravel\Facades\Image as InterImage;
 
 class TopSpenderController extends Controller
 {
@@ -95,8 +95,8 @@ class TopSpenderController extends Controller
 
                 $newName = "top-spender" . date('YmdHis') . "." . $ext;
 
-                $image_resize = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/top-spender/' . $newName));
+                $image_resize = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/top-spender/' . $newName), quality: 90);
                 $topSpender->banner = '/images/top-spender/' . $newName;
             }
             $save = $topSpender->save();
@@ -184,8 +184,8 @@ class TopSpenderController extends Controller
                 }
                 $newName = "top-spender" . date('YmdHis') . "." . $ext;
 
-                $image_resize   = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/top-spender/' . $newName));
+                $image_resize   = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/top-spender/' . $newName), quality: 90);
                 $topSpender->banner  = '/images/top-spender/' . $newName;
             }
             $save = $topSpender->save();

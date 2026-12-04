@@ -39,7 +39,8 @@ class DailyDeleteBackup extends Command
     public function get()
     {
         // ambil data yang ada dalam google drive
-        $storage = Storage::disk('google')->listContents(config('drive.drive_folder_id'));
+        // (root disk google = folder GOOGLE_DRIVE_FOLDER_ID, lihat GoogleDriveServiceProvider)
+        $storage = Storage::disk('google')->files();
 
         $this->check($storage);
     }
@@ -48,11 +49,12 @@ class DailyDeleteBackup extends Command
     {
         // ambil tanggal dari 2 minggu lalu
         $date = Carbon::now()->subWeeks(2)->format('Y-m-d-h-i-s');
-        foreach($storage as $row) {
+        foreach($storage as $path) {
+            $filename = pathinfo($path, PATHINFO_FILENAME);
             // jika tanggal lebih dari tanggal file gdrive
-            if($date > $row['filename']) {
+            if($date > $filename) {
                 // hapus file
-                $data = Storage::disk('google')->delete($row['path']);
+                $data = Storage::disk('google')->delete($path);
 
                 // jika hapus file
                 if($data) {
@@ -60,7 +62,7 @@ class DailyDeleteBackup extends Command
                     $this->log->updateOrCreate(
                         ['activity'     => 'Delete sql backup file from drive successfully'],
                         ['log_time'     => Carbon::now(),
-                        'table_name'    => $row['name'],
+                        'table_name'    => basename($path),
                         'column_name'   => null, 
                         'from_user'     => null,
                         'to_user'       => null,

@@ -13,10 +13,10 @@ use App\User;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
-use LaravelFCM\Facades\FCM;
-use LaravelFCM\Message\OptionsBuilder;
-use LaravelFCM\Message\PayloadDataBuilder;
-use LaravelFCM\Message\PayloadNotificationBuilder;
+use App\Support\Fcm\FCM;
+use App\Support\Fcm\OptionsBuilder;
+use App\Support\Fcm\PayloadDataBuilder;
+use App\Support\Fcm\PayloadNotificationBuilder;
 
 class DailySubscribe extends Command
 {

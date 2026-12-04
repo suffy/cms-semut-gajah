@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\User;
 use Illuminate\Support\Facades\Auth;
-use Intervention\Image\ImageManagerStatic as Image;
+use Intervention\Image\Laravel\Facades\Image as Image;
 
 class PageController extends Controller
 {
@@ -83,11 +83,9 @@ class PageController extends Controller
     
                 $newName = "images-" . date('Ymd-His') . "." . $ext;
                 //----
-                $image_resize = Image::make($file->getRealPath());
-                $image_resize->resize(1366, null, function ($constraint) {
-                    $constraint->aspectRatio();
-                });
-                $image_resize->save(('images/' . $newName));
+                $image_resize = Image::read($file->getRealPath());
+                $image_resize->scale(width: 1366);
+                $image_resize->save(('images/' . $newName), quality: 90);
                 //----
                 
                 $user->featured_image = 'images/' . $newName;
@@ -165,11 +163,9 @@ class PageController extends Controller
 
                 $newName = "images" . date('YmdHis') . "." . $ext;
 
-                $image_resize = Image::make($file->getRealPath());
-                $image_resize->resize(1366, null, function ($constraint) {
-                    $constraint->aspectRatio();
-                });
-                $image_resize->save(('images/' . $newName));
+                $image_resize = Image::read($file->getRealPath());
+                $image_resize->scale(width: 1366);
+                $image_resize->save(('images/' . $newName), quality: 90);
 
                 if ($article->featured_images !== null) {
                     unlink($article->featured_images); //menghapus file lama

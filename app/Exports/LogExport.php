@@ -3,6 +3,7 @@
 namespace App\Exports;
 
 use App\Log;
+use Illuminate\Support\Enumerable;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithHeadings;
@@ -19,7 +20,7 @@ class LogExport implements FromCollection, WithHeadings, ShouldAutoSize
     /**
     * @return \Illuminate\Support\Collection
     */
-    public function collection()
+    public function collection(): Enumerable
     {
         if($this->start_date) {
             $logs   = Log::select('log_time', 'activity', 'data_content', 'table_name', 'column_name', 'from_user', 'to_user', 'platform')

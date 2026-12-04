@@ -73,7 +73,6 @@ class ReminderToUpdate extends Command
                 'message'   => $message
             ));
             $results = json_decode(curl_exec($curlHandle), true);
-            curl_close($curlHandle);
         }
     }
 

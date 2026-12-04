@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Log;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Validator;
-use Intervention\Image\ImageManagerStatic as InterImage;
+use Intervention\Image\Laravel\Facades\Image as InterImage;
 
 class BannerController extends Controller
 {
@@ -105,8 +105,8 @@ class BannerController extends Controller
 
             $newName = "banner" . date('YmdHis') . "." . $ext;
 
-            $image_resize = InterImage::make($file->getRealPath());
-            $image_resize->save(('images/' . $newName));
+            $image_resize = InterImage::read($file->getRealPath());
+            $image_resize->save(('images/' . $newName), quality: 90);
 
             $user = Banner::create([
                 'page'          => $request->input('page'),
@@ -212,8 +212,8 @@ class BannerController extends Controller
                     unlink(public_path() . $banner->images); //menghapus file lama
                 }
 
-                $image_resize = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/' . $newName));
+                $image_resize = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/' . $newName), quality: 90);
 
                 $banner->page           = $request->input('page');
                 $banner->link           = $request->input('link');

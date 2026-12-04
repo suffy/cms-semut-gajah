@@ -5,6 +5,7 @@ namespace App\Imports;
 use App\MappingSite;
 use App\User;
 use App\UserAddress;
+use Illuminate\Database\Eloquent\Model;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 use Illuminate\Validation\Rule;
@@ -17,7 +18,7 @@ class CustomerImport implements ToModel, WithHeadingRow
     *
     * @return \Illuminate\Database\Eloquent\Model|null
     */
-    public function model(array $row)
+    public function model(array $row): Model|array|null
     {
         $email = @$row['email'];
         User::updateOrCreate(
@@ -54,6 +55,8 @@ class CustomerImport implements ToModel, WithHeadingRow
             'address'           => @$row['address'],
             'default_address'   => '1',
         ]);
+
+        return null;
     }
 
     public function headingRow(): int

@@ -19,11 +19,11 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
-use Intervention\Image\ImageManagerStatic as InterImage;
-use Tymon\JWTAuth\Exceptions\JWTException;
-use Tymon\JWTAuth\Exceptions\TokenExpiredException;
-use Tymon\JWTAuth\Exceptions\TokenInvalidException;
-use Tymon\JWTAuth\Facades\JWTAuth;
+use Intervention\Image\Laravel\Facades\Image as InterImage;
+use PHPOpenSourceSaver\JWTAuth\Exceptions\JWTException;
+use PHPOpenSourceSaver\JWTAuth\Exceptions\TokenExpiredException;
+use PHPOpenSourceSaver\JWTAuth\Exceptions\TokenInvalidException;
+use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 
 class UserController extends Controller
 {
@@ -270,12 +270,12 @@ class UserController extends Controller
                     $photo_ktp = $request->file('photo_ktp');
                     $ext_ktp = $photo_ktp->getClientOriginalExtension();
                     $ktp = "KTP-" . str_replace(' ', '_', $request->shop_name) . "-" . $request->phone . "-" . date('Ymd-His') . "." . $ext_ktp;
-                    $image_resize = InterImage::make($photo_ktp->getRealPath());
+                    $image_resize = InterImage::read($photo_ktp->getRealPath());
                     $relPath = '/images/register/ktp/';
                     if (!file_exists(public_path($relPath))) {
                         mkdir(public_path($relPath), 0755, true);
                     }
-                    $image_resize->save(('images/register/ktp/' . $ktp));
+                    $image_resize->save(('images/register/ktp/' . $ktp), quality: 90);
                     $ktp_newname = '/images/register/ktp/' . $ktp;
                 }
 
@@ -285,12 +285,12 @@ class UserController extends Controller
                     $photo_npwp = $request->file('photo_npwp');
                     $ext_npwp = $photo_npwp->getClientOriginalExtension();
                     $npwp = "NPWP-" . str_replace(' ', '_', $request->shop_name) . "-" . $request->phone . "-" . date('Ymd-His') . "." . $ext_npwp;
-                    $image_resize = InterImage::make($photo_npwp->getRealPath());
+                    $image_resize = InterImage::read($photo_npwp->getRealPath());
                     $relPath = 'images/register/npwp/';
                     if (!file_exists(public_path($relPath))) {
                         mkdir(public_path($relPath), 0755, true);
                     }
-                    $image_resize->save(('images/register/npwp/' . $npwp));
+                    $image_resize->save(('images/register/npwp/' . $npwp), quality: 90);
                     $npwp_newname = '/images/register/npwp/' . $npwp;
                 }
 
@@ -298,24 +298,24 @@ class UserController extends Controller
                 $photo_toko = $request->file('photo_toko');
                 $ext_toko = $photo_toko->getClientOriginalExtension();
                 $toko = "Toko-" . str_replace(' ', '_', $request->shop_name) . "-" . $request->phone . "-" . date('Ymd-His') . "." . $ext_toko;
-                $image_resize = InterImage::make($photo_toko->getRealPath());
+                $image_resize = InterImage::read($photo_toko->getRealPath());
                 $relPath = 'images/register/toko/';
                 if (!file_exists(public_path($relPath))) {
                     mkdir(public_path($relPath), 0755, true);
                 }
-                $image_resize->save(('images/register/toko/' . $toko));
+                $image_resize->save(('images/register/toko/' . $toko), quality: 90);
                 $toko_newname = '/images/register/toko/' . $toko;
 
                 // Selfie
                 $selfie_ktp = $request->file('selfie_ktp');
                 $ext_selfie = $selfie_ktp->getClientOriginalExtension();
                 $selfie = "Selfie-" . str_replace(' ', '_', $request->shop_name) . "-" . $request->phone . "-" . date('Ymd-His') . "." . $ext_selfie;
-                $image_resize = InterImage::make($selfie_ktp->getRealPath());
+                $image_resize = InterImage::read($selfie_ktp->getRealPath());
                 $relPath = 'images/register/selfie/';
                 if (!file_exists(public_path($relPath))) {
                     mkdir(public_path($relPath), 0755, true);
                 }
-                $image_resize->save(('images/register/selfie/' . $selfie));
+                $image_resize->save(('images/register/selfie/' . $selfie), quality: 90);
                 $selfie_newname = '/images/register/selfie/' . $selfie;
 
                 // insert to users table
@@ -747,8 +747,8 @@ class UserController extends Controller
 
                 $newName = "profile" . date('YmdHis') . "." . $ext;
 
-                $image_resize = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/profile/' . $newName));
+                $image_resize = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/profile/' . $newName), quality: 90);
                 $user->photo = '/images/profile/' . $newName;
             }
 

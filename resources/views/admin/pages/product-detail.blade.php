@@ -151,7 +151,7 @@
 <div id="product-information">
     <div class="row" id="product-detail">
         <div class="col-lg-4 col-md-12 col-sm-12 col-xs-12">
-            <img src="{{asset($product->image)}}" class="img-fluid">
+            <img src="{{asset($product->image ?? '')}}" class="img-fluid">
             <hr>
             <div class="row">
             @foreach($product->product_image as $gal)
@@ -161,7 +161,7 @@
                             @if($gal->path==null)
                                 <img class="card-img-top img-fluid" src="{{asset('themes/assets/images/icon-folder.png')}}">
                             @else
-                                <img class="card-img-top img-fluid" src="{{asset($gal->path)}}">
+                                <img class="card-img-top img-fluid" src="{{asset($gal->path ?? '')}}">
                             @endif
                         </div>
                     </div>
@@ -453,7 +453,7 @@
                 </header>
                 <div class="card-body">
 
-                    <img id="blah" src="{{asset($product->image)}}" alt="your image" class="img-fluid" /><br><br>
+                    <img id="blah" src="{{asset($product->image ?? '')}}" alt="your image" class="img-fluid" /><br><br>
                     <input type='file' id="imgInp" class="file" name="image" />
 
                     <script>
@@ -599,7 +599,7 @@
             @if($gal->path==null)
                 <img class="card-img-top img-fluid" src="{{asset('themes/assets/images/icon-folder.png')}}">
             @else
-                <img class="card-img-top img-fluid" src="{{asset($gal->path)}}">
+                <img class="card-img-top img-fluid" src="{{asset($gal->path ?? '')}}">
             @endif
 
 

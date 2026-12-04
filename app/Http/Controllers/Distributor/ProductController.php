@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Distributor;
 
+use Intervention\Image\Laravel\Facades\Image;
+
 use App\Category;
 use App\Http\Controllers\Controller;
 use App\Location;
@@ -201,11 +203,9 @@ class ProductController extends Controller
                     $name = $i . strtolower(str_replace(" ", "-", preg_replace('/[^A-Za-z0-9 !@#$%^&*()-.]/u', '', strip_tags(strtolower(str_replace(" ", "-", $prod->name))))));
                     $resize_name = $name . '.' . $photo->getClientOriginalExtension();
 
-                    Image::make($photo)
-                        ->resize(650, null, function ($constraints) {
-                            $constraints->aspectRatio();
-                        })
-                        ->save(('images' . '/product/' . $resize_name));
+                    Image::read($photo)
+                        ->scale(width: 650)
+                        ->save(('images' . '/product/' . $resize_name), quality: 90);
 
                     ProductImage::create([
                         'product_id' => $prod->id,
@@ -463,11 +463,9 @@ class ProductController extends Controller
             $save_name = $name . '.' . $photo->getClientOriginalExtension();
             $resize_name = $name . '.' . $photo->getClientOriginalExtension();
 
-            Image::make($photo)
-                ->resize(650, null, function ($constraints) {
-                    $constraints->aspectRatio();
-                })
-                ->save(('images' . '/product/' . $resize_name));
+            Image::read($photo)
+                ->scale(width: 650)
+                ->save(('images' . '/product/' . $resize_name), quality: 90);
 
             ProductImage::create([
                 'product_id' => $request->input('product_id'),
@@ -730,7 +728,7 @@ class ProductController extends Controller
         if ($request->hasFile('file')) {
             $path = $request->file('file');
 
-            $prod_import = Excel::toArray([], $path);
+            $prod_import = Excel::toArray(new class implements \Maatwebsite\Excel\Concerns\Import {}, $path);
 
             $no_saved = 0;
             $no_unsaved = 0;

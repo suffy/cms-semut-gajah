@@ -21,10 +21,13 @@ use Illuminate\Support\Facades\Validator;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
-use Intervention\Image\ImageManagerStatic as InterImage;
+use Intervention\Image\Laravel\Facades\Image as InterImage;
 
 class ComplaintController extends Controller
 {
+    public $logs;
+    public $userAddress;
+    public $creditHistory;
     protected $complaints, $complaintDetails, $complaintFile, $log, $orderDetail, $credit, $user, $orders, $product, $mappingSite;
     
     public function __construct(Complaint $complaint, ComplaintDetail $complaintDetail, ComplaintFile $complaintFile, Log $log, OrderDetail $orderDetail, Credit $credit, User $user, UserAddress $userAddress, MappingSite $mappingSite ,CreditHistory $creditHistory, Order $orders, Product $product)
@@ -254,8 +257,8 @@ class ComplaintController extends Controller
 
             $newName = "complaint" . date('YmdHis') . "." . $ext;
 
-            $image_resize = InterImage::make($file->getRealPath());
-            $image_resize->save(('images/complaint/' . $newName));
+            $image_resize = InterImage::read($file->getRealPath());
+            $image_resize->save(('images/complaint/' . $newName), quality: 90);
             $complaintFile->file_1 = '/images/complaint/'.$newName;
         }
 

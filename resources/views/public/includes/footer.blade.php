@@ -71,7 +71,7 @@
                     $opt = App\DataOption::where('slug','logo_bottom')->first();
                     @endphp
                     @if(isset($opt))
-                    <img src="{{asset($opt->icon)}}" class="img-fluid" style="width: 300px; margin-bottom: 30px">
+                    <img src="{{asset($opt->icon ?? '')}}" class="img-fluid" style="width: 300px; margin-bottom: 30px">
                     @endif -->
                     
                         @php $email = App\DataOption::where('slug', 'email')->first(); @endphp
@@ -105,7 +105,7 @@
                 if($socmed){
                   foreach ($socmed as $key => $value) {
                     echo '<a href="'.$value->url.'" class="socmed-icon" target="_blank">
-                      <img src="'.asset($value->icon).'" alt="">
+                      <img src="'.asset($value->icon ?? '').'" alt="">
                     </a>';
                   }
                 }

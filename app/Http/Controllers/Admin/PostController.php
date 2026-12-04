@@ -7,7 +7,7 @@ use App\PostCategory;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
-use Intervention\Image\ImageManagerStatic as Image;
+use Intervention\Image\Laravel\Facades\Image as Image;
 
 class PostController extends Controller
 {
@@ -95,11 +95,9 @@ class PostController extends Controller
     
                 $newName = "images-" . date('Ymd-His') . "." . $ext;
                 //----
-                $image_resize = Image::make($file->getRealPath());
-                $image_resize->resize(1366, null, function ($constraint) {
-                    $constraint->aspectRatio();
-                });
-                $image_resize->save(('images/' . $newName));
+                $image_resize = Image::read($file->getRealPath());
+                $image_resize->scale(width: 1366);
+                $image_resize->save(('images/' . $newName), quality: 90);
                 //----
                 
                 $post->featured_image = 'images/' . $newName;
@@ -208,11 +206,9 @@ class PostController extends Controller
 
                 $newName = "images" . date('YmdHis') . "." . $ext;
 
-                $image_resize = Image::make($file->getRealPath());
-                $image_resize->resize(1366, null, function ($constraint) {
-                    $constraint->aspectRatio();
-                });
-                $image_resize->save(('images/' . $newName));
+                $image_resize = Image::read($file->getRealPath());
+                $image_resize->scale(width: 1366);
+                $image_resize->save(('images/' . $newName), quality: 90);
 
                 if ($post->featured_images !== null) {
                     unlink($post->featured_images); //menghapus file lama

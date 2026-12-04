@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Validator;
-use Intervention\Image\ImageManagerStatic as InterImage;
+use Intervention\Image\Laravel\Facades\Image as InterImage;
 
 class HelpController extends Controller
 {
@@ -90,8 +90,8 @@ class HelpController extends Controller
 
         //     $newName = "help" . date('YmdHis') . "." . $ext;
 
-        //     $image_resize = InterImage::make($file->getRealPath());
-        //     $image_resize->save(('images/help/' . $newName));
+        //     $image_resize = InterImage::read($file->getRealPath());
+        //     $image_resize->save(('images/help/' . $newName), quality: 90);
         //     $help->icon = '/images/help/'.$newName;
         // }
 
@@ -190,8 +190,8 @@ class HelpController extends Controller
         //         }
         //     }
 
-        //     $image_resize = InterImage::make($file->getRealPath());
-        //     $image_resize->save(('images/help/' . $newName));
+        //     $image_resize = InterImage::read($file->getRealPath());
+        //     $image_resize->save(('images/help/' . $newName), quality: 90);
         //     $help->icon = '/images/help/'.$newName;
         // }
 

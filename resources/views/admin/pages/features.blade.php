@@ -38,7 +38,7 @@
                                     <td>{{ ($features->currentpage()-1) * $features->perpage() + $no++ }}</td>
                                     <td>
                                     @if($row->icon!==null)
-                                        <img src="{{asset($row->icon)}}" class="img-fluid" style="max-width: 70px">
+                                        <img src="{{asset($row->icon ?? '')}}" class="img-fluid" style="max-width: 70px">
                                     @endif
                                     </td>
                                     <td>{{$row->name}}</td>

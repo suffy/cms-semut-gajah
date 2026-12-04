@@ -30,7 +30,7 @@
             $opt = App\DataOption::where('slug','logo')->first();
             @endphp
             @if(isset($opt))
-            <img id="main-logo" src="{{asset($opt->icon)}}" class="img-fluid">
+            <img id="main-logo" src="{{asset($opt->icon ?? '')}}" class="img-fluid">
             @endif
             </a>
         </div>

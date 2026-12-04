@@ -3,6 +3,7 @@
 namespace App\Imports;
 
 use App\User;
+use Illuminate\Database\Eloquent\Model;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 
@@ -14,7 +15,7 @@ class UserImport implements ToModel, WithHeadingRow
     *
     * @return \Illuminate\Database\Eloquent\Model|null
     */
-    public function model(array $row)
+    public function model(array $row): Model|array|null
     {
         User::create([
             'name'                  => @$row['name'],
@@ -23,6 +24,8 @@ class UserImport implements ToModel, WithHeadingRow
             'account_role'          => @$row['account_role'],
             'password'              => @$row['password'],
         ]);
+
+        return null;
     }
 
     public function headingRow(): int

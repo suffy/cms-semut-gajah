@@ -13,12 +13,12 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
-use Tymon\JWTAuth\Exceptions\JWTException;
-use Tymon\JWTAuth\Exceptions\TokenExpiredException;
-use Tymon\JWTAuth\Exceptions\TokenInvalidException;
-use Tymon\JWTAuth\Facades\JWTAuth;
+use PHPOpenSourceSaver\JWTAuth\Exceptions\JWTException;
+use PHPOpenSourceSaver\JWTAuth\Exceptions\TokenExpiredException;
+use PHPOpenSourceSaver\JWTAuth\Exceptions\TokenInvalidException;
+use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 use Carbon\Carbon;
-use Intervention\Image\ImageManagerStatic as InterImage;
+use Intervention\Image\Laravel\Facades\Image as InterImage;
 use App\Services\ClientService;
 
 
@@ -622,8 +622,8 @@ class ComplaintController extends Controller
 
                 $newName = "complaint" . date('YmdHis') . "-1." . $ext;
 
-                $image_resize = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/complaint/' . $newName));
+                $image_resize = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/complaint/' . $newName), quality: 90);
                 $complaintFile->file_1 = '/images/complaint/'.$newName;
             }
 
@@ -633,8 +633,8 @@ class ComplaintController extends Controller
 
                 $newName = "complaint" . date('YmdHis') . "-2." . $ext;
 
-                $image_resize = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/complaint/' . $newName));
+                $image_resize = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/complaint/' . $newName), quality: 90);
                 $complaintFile->file_2 = '/images/complaint/'.$newName;
             }
 
@@ -644,8 +644,8 @@ class ComplaintController extends Controller
 
                 $newName = "complaint" . date('YmdHis') . "-3." . $ext;
 
-                $image_resize = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/complaint/' . $newName));
+                $image_resize = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/complaint/' . $newName), quality: 90);
                 $complaintFile->file_3 = '/images/complaint/'.$newName;
             }
 
@@ -813,8 +813,8 @@ class ComplaintController extends Controller
 
                 $newName = "complaint" . date('YmdHis') . "." . $ext;
 
-                $image_resize = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/complaint/' . $newName));
+                $image_resize = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/complaint/' . $newName), quality: 90);
                 $complaintFile->file_1 = '/images/complaint/'.$newName;
             }
 
@@ -824,8 +824,8 @@ class ComplaintController extends Controller
 
                 $newName = "complaint" . date('YmdHis') . "." . $ext;
 
-                $image_resize = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/complaint/' . $newName));
+                $image_resize = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/complaint/' . $newName), quality: 90);
                 $complaintFile->file_2 = '/images/complaint/'.$newName;
             }
 
@@ -835,8 +835,8 @@ class ComplaintController extends Controller
 
                 $newName = "complaint" . date('YmdHis') . "." . $ext;
 
-                $image_resize = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/complaint/' . $newName));
+                $image_resize = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/complaint/' . $newName), quality: 90);
                 $complaintFile->file_3 = '/images/complaint/'.$newName;
             }
 

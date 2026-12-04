@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\DB;
 
 class DailyCustomer extends Command
 {
+    public $notification;
     protected $users, $userAddress, $mappingSites, $log;
     /**
      * The name and signature of the console command.

@@ -54,7 +54,7 @@
                                             {{$row->banner_desc_en}}
                                         </td>
                                             <td>
-                                            <img src="{{asset($row->images)}}" class="img-fluid" style="max-width: 150px">
+                                            <img src="{{asset($row->images ?? '')}}" class="img-fluid" style="max-width: 150px">
                                             </td>
                                             <td>
                                             @if($row->status==1) <span class="status status-success">Active</span> @else <span class="status status-warning">Inactive</span> @endif
@@ -87,7 +87,7 @@
                                                     @endif
                                                 "
                                                 data-page="{{$row->page}}"
-                                                data-images="{{asset($row->images)}}">Edit</a>
+                                                data-images="{{asset($row->images ?? '')}}">Edit</a>
 
                                                 <form action="@if(auth()->user()->account_role == 'manager'){{ url('manager/banner-status/'.$row->id) }}@elseif(auth()->user()->account_role == 'superadmin'){{ url('superadmin/banner-status/'.$row->id) }}@elseif(auth()->user()->account_role == 'admin'){{ url('admin/banner-status/'.$row->id) }}@endif" method="POST" onsubmit="return confirm('Confirmation?');">
                                                     @method('post')

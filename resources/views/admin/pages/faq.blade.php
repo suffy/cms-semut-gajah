@@ -35,7 +35,7 @@
 
               @if($row->icon)
               <div style="width: 100%; text-align: center">
-              <img src="{{asset($row->icon)}}" class="img-fluid" style="max-width: 100px; max-height: 100px; object-fit: cover; margin: auto">
+              <img src="{{asset($row->icon ?? '')}}" class="img-fluid" style="max-width: 100px; max-height: 100px; object-fit: cover; margin: auto">
               </div>
               <br>
             @endif

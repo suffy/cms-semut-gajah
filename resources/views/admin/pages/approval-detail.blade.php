@@ -182,10 +182,10 @@
                                             data-name="KTP-{{str_replace(' ', '_', $user->user_address->first()->shop_name)}}-{{$user->phone}}"
                                             data-directory="images/register/ktp" data-title="Edit Foto KTP"
                                             data-imgOld="{{$user->photo_ktp}}"
-                                            data-images="{{asset($user->photo_ktp)}}">Edit</a>
+                                            data-images="{{asset($user->photo_ktp ?? '')}}">Edit</a>
                                     </div>
                                     <div class="col-8">
-                                        <img src="{{asset($user->photo_ktp)}}" alt="photo ktp" style="max-width: 100%;">
+                                        <img src="{{asset($user->photo_ktp ?? '')}}" alt="photo ktp" style="max-width: 100%;">
                                     </div>
                                 </div>
                                 <br>
@@ -200,10 +200,10 @@
                                             data-name="NPWP-{{str_replace(' ', '_', $user->user_address->first()->shop_name)}}-{{$user->phone}}"
                                             data-directory="images/register/npwp" data-title="Edit Foto NPWP"
                                             data-imgOld="{{$user->photo_npwp}}"
-                                            data-images="{{asset($user->photo_npwp)}}">Edit</a>
+                                            data-images="{{asset($user->photo_npwp ?? '')}}">Edit</a>
                                     </div>
                                     <div class="col-8">
-                                        <img src="{{asset($user->photo_npwp)}}" alt="photo ktp"
+                                        <img src="{{asset($user->photo_npwp ?? '')}}" alt="photo ktp"
                                             style="max-width: 100%;">
                                     </div>
                                 </div>
@@ -218,10 +218,10 @@
                                             data-name="Selfie-{{str_replace(' ', '_', $user->user_address->first()->shop_name)}}-{{$user->phone}}"
                                             data-directory="images/register/selfie" data-title="Edit Foto Selfie KTP"
                                             data-imgOld="{{$user->selfie_ktp}}"
-                                            data-images="{{asset($user->selfie_ktp)}}">Edit</a>
+                                            data-images="{{asset($user->selfie_ktp ?? '')}}">Edit</a>
                                     </div>
                                     <div class="col-8">
-                                        <img src="{{asset($user->selfie_ktp)}}" alt="photo selfie"
+                                        <img src="{{asset($user->selfie_ktp ?? '')}}" alt="photo selfie"
                                             style="max-width: 100%;">
                                     </div>
                                 </div>
@@ -235,10 +235,10 @@
                                             data-name="Toko-{{str_replace(' ', '_', $user->user_address->first()->shop_name)}}-{{$user->phone}}"
                                             data-directory="images/register/toko" data-title="Edit Foto TOKO"
                                             data-imgOld="{{$user->photo_toko}}"
-                                            data-images="{{asset($user->photo_toko)}}">Edit</a>
+                                            data-images="{{asset($user->photo_toko ?? '')}}">Edit</a>
                                     </div>
                                     <div class="col-8">
-                                        <img src="{{asset($user->photo_toko)}}" alt="toko" style="max-width: 100%;">
+                                        <img src="{{asset($user->photo_toko ?? '')}}" alt="toko" style="max-width: 100%;">
                                     </div>
                                 </div>
                             </div>

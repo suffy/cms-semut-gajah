@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\DB;
 
 class SalesController extends Controller
 {
+    public $users;
     protected $user, $salesmen, $metas, $mappingSite;
 
     public function __construct(User $user, Salesman $salesman, MetaUser $metas, MappingSite $mappingSite)

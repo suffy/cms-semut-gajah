@@ -31,7 +31,7 @@
                                     <tr>
                                         <td width="50px" class="text-center">{{$loop->iteration}}</td>
                                         <td>
-                                            <img src="{{asset($row->icon)}}" class="img-fluid" style="width: 50px">
+                                            <img src="{{asset($row->icon ?? '')}}" class="img-fluid" style="width: 50px">
                                         </td>
                                         <td> {{ $row->name }} </td>
                                         <td> {{ $row->url }} </td>
@@ -47,7 +47,7 @@
                                             data-url="{{ $row->url }}"
                                             data-update="{{ url('admin/social-medias/'.$row->id) }}"
                                             data-status="{{ $row->status }}"
-                                            data-icon="{{asset($row->icon)}}"
+                                            data-icon="{{asset($row->icon ?? '')}}"
                                             data-toggle="modal"
                                             data-target="#editCity"
                                             style="display: inline-block;"><i class="fa fa-edit"></i></a>

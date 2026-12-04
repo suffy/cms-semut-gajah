@@ -30,8 +30,8 @@
                                         <td width="50px">{{$no}}</td>
                                         <td>{{$u->name}}</td>
                                         <td>{{$u->email}}</td>
-                                        <td>{{ Carbon\Carbon::parse($u->created_at)->formatLocalized('%A, %d %B %Y %H:%I:%S')}}</td>
-                                        <td>@if(isset($u->last_login)){{ Carbon\Carbon::parse($u->last_login)->formatLocalized('%A, %d %B %Y %H:%I:%S')}}@else new account @endif</td>
+                                        <td>{{ Carbon\Carbon::parse($u->created_at)->format('l, d F Y H:h:s')}}</td>
+                                        <td>@if(isset($u->last_login)){{ Carbon\Carbon::parse($u->last_login)->format('l, d F Y H:h:s')}}@else new account @endif</td>
                                         <td width="150px">
                                             <a href="javascript:void(0)" data-id="{{$u->id}}" data-name="{{$u->name}}" data-email="{{$u->email}}" class="btn btn-green btn-sm button-edit-user" data-toggle="modal" data-target="#editUser">Edit</a>
                                             <a href="{{url('admin/delete-user/'.$u->id)}}" class="btn btn-red btn-sm" onclick="return confirm('Delete Data?')">Delete</a>

@@ -122,7 +122,7 @@ $account_role = auth()->user()->account_role;
                             <select class="form-control" id="brand_id" name="brand_id">
                                 <option selected disabled>Pilih Brand</option>
                                 @foreach($brand as $row => $value)
-                                <option value="{{$value}}" @if($topSpender->brand_id == $value) selected @endif>{{ucwords($row)}}</option>
+                                <option value="{{$value}}" @if($topSpender->brand_id == $value) selected @endif>{{ucwords($row ?? '')}}</option>
                                 @endforeach
                             </select>
                             <div class="invalid-feedback">

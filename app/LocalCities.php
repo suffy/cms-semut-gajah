@@ -9,7 +9,7 @@ class LocalCities extends Model
 {
     //
     // use SoftDeletes;
-    protected $dates =['deleted_at'];
+    protected $casts = ['deleted_at' => 'datetime'];
 
     protected $table = "tb_ro_cities";
     protected $guarded = [];

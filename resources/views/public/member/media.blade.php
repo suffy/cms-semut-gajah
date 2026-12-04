@@ -18,7 +18,7 @@
                         <div class="media-cat">
                             <div class="media-cat-text">
                                 <span class="media-img-circle">
-                                    <img src="{{ asset($med->category->icon) }}" alt="" class="img-fluid media-img">
+                                    <img src="{{ asset($med->category->icon ?? '') }}" alt="" class="img-fluid media-img">
                                 </span>
                                 <span class="sol-blue">{{$med->category->category_name}}</span>
                             </div>
@@ -31,7 +31,7 @@
                 @foreach($med->media_gallery as $no => $gal)
                 @if($no==0)
                 <a href="{{ url('products/'.$med->id."/".str_replace(" ", "-",$med->name)) }}">
-                    <img src="{{asset($gal->path)}}" class="img-fluid media-grid-cover" width="100%">
+                    <img src="{{asset($gal->path ?? '')}}" class="img-fluid media-grid-cover" width="100%">
                 </a>
                 @endif
                 @endforeach

@@ -35,7 +35,7 @@
                 <td scope="row">{{$loop->iteration}}</td>
                 <td>{{ $order->invoice }}</td>
                 <td>@foreach($order->data_user->user_address as $user){{ $order->data_user->name }}<br>{{ $user->shop_name }}@endforeach</td>
-                <td>{{ ucwords($order->address) }}, {{ ucwords($order->kelurahan) }}, {{ ucwords($order->kecamatan) }}, {{ ucwords($order->kota) }}, {{ ucwords($order->provinsi) }} {{ $order->kode_pos }}</td>
+                <td>{{ ucwords($order->address ?? '') }}, {{ ucwords($order->kelurahan ?? '') }}, {{ ucwords($order->kecamatan ?? '') }}, {{ ucwords($order->kota ?? '') }}, {{ ucwords($order->provinsi ?? '') }} {{ $order->kode_pos }}</td>
                 <td>{{ $item }}</td>
                 <td>{{ $qty }}</td>
                 <td>{{ $harga }}</td>

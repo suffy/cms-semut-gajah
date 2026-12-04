@@ -9,6 +9,7 @@ use Illuminate\Queue\SerializesModels;
 
 class Invoice extends Mailable
 {
+    public $order;
     use Queueable, SerializesModels;
 
     /**

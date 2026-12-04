@@ -9,7 +9,7 @@
 				->orderBy('id','asc')->get();
     @endphp
 	<div class="container">
-		<h5>Halo, {{ ucwords($user->name) }}</h5>
+		<h5>Halo, {{ ucwords($user->name ?? '') }}</h5>
 
 		<div class="row">
 			<div class="col-md-3">

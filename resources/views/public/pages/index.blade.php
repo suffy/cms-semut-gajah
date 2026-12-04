@@ -6,7 +6,7 @@
             <div class="promo owl-carousel owl-theme">
                 @foreach ($banner as $item)
                     <div class="item">
-                        <img src="{{ asset($item->images) }}" class="img-fluid">
+                        <img src="{{ asset($item->images ?? '') }}" class="img-fluid">
                     </div>
                 @endforeach
             </div>
@@ -21,7 +21,7 @@
                 @foreach ($category as $item)
                     <div class="item">
                         <a href="{{ url('products?category='.$item->id) }}">
-                            <img src="{{ asset($item->icon) }}" alt="" class="img-fluid">
+                            <img src="{{ asset($item->icon ?? '') }}" alt="" class="img-fluid">
                         </a>
                     </div>
                 @endforeach
@@ -99,7 +99,7 @@
                                 </div>
                                 <div class="box-description">
                                     <a href="{{ url('products', $item->slug) }}">
-                                <img src="{{ asset($item->image) }}" alt="" class="book-img">
+                                <img src="{{ asset($item->image ?? '') }}" alt="" class="book-img">
                                 <div class="book-title-box">
                                     <a href="{{ url('products', $item->slug) }}" class="book-title">
                                         {{ $item->name }}
@@ -139,7 +139,7 @@
                         </div>
                         @if($of->icon!="")
                             <div class="item book-header ml-auto">
-                                <img src="{{ asset($of->icon) }}" class="img-fluid" style="max-width: 85%">
+                                <img src="{{ asset($of->icon ?? '') }}" class="img-fluid" style="max-width: 85%">
                             </div>
                         @endif
                     </div>
@@ -154,7 +154,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-12 image shown-tablet">
-                    <img src="{{ asset($item->image) }}" alt="" class="w-100">
+                    <img src="{{ asset($item->image ?? '') }}" alt="" class="w-100">
                 </div>
                 <div class="col-md-6 text" style="padding:10% 10% 0">
                     <p>{{$item->name}}</p>
@@ -171,7 +171,7 @@
                     </a>
                 </div>
                 <div class="col-md-6 image hide-tablet">
-                    <img src="{{ asset($item->image) }}" alt="" class="w-100">
+                    <img src="{{ asset($item->image ?? '') }}" alt="" class="w-100">
                 </div>
             </div>
         </div>
@@ -239,7 +239,7 @@
                                 </div>
                                 <div class="box-description">
                                     <a href="{{ url('products', $item->slug) }}">
-                                <img src="{{ asset($item->image) }}" alt="" class="book-img">
+                                <img src="{{ asset($item->image ?? '') }}" alt="" class="book-img">
                                 <div class="book-title-box">
                                     <a href="{{ url('products', $item->slug) }}" class="book-title">
                                         {{ $item->name }}
@@ -291,7 +291,7 @@
                             <div class="book-content">
                                 <div class="box-description">
                                     <a href="{{ url('blog', $posts->slug) }}">
-                                    <img src="{{ asset($posts->featured_image) }}" alt="" class="book-img">
+                                    <img src="{{ asset($posts->featured_image ?? '') }}" alt="" class="book-img">
                                 <div class="book-title-box">
                                     <a href="{{ url('blog', $posts->slug) }}" class="book-title">
                                         {{ $posts->title }}

@@ -9,6 +9,7 @@ use Illuminate\Console\Command;
 
 class DailyMission extends Command
 {
+    public $logs;
     protected $mission, $log;
     /**
      * The name and signature of the console command.

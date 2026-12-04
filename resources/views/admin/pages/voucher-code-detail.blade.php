@@ -121,7 +121,7 @@
                 <div class="form-group">
                     <label>File</label>
                     <input type="file" class="form-control" name="file">
-                    <img src="{{ asset($voucher->file) }}" alt="">
+                    <img src="{{ asset($voucher->file ?? '') }}" alt="">
                 </div>
 
                 <div class="form-group">

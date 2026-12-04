@@ -12,10 +12,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Http;
-use Tymon\JWTAuth\Exceptions\JWTException;
-use Tymon\JWTAuth\Exceptions\TokenExpiredException;
-use Tymon\JWTAuth\Exceptions\TokenInvalidException;
-use Tymon\JWTAuth\Facades\JWTAuth;
+use PHPOpenSourceSaver\JWTAuth\Exceptions\JWTException;
+use PHPOpenSourceSaver\JWTAuth\Exceptions\TokenExpiredException;
+use PHPOpenSourceSaver\JWTAuth\Exceptions\TokenInvalidException;
+use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 
 class OtpController extends Controller
 {
@@ -71,7 +71,6 @@ class OtpController extends Controller
                 'message'   => $message
             ));
             $results = json_decode(curl_exec($curlHandle), true);
-            curl_close($curlHandle);
 
             // insert otp code
             // if (is_null($otp)) {
@@ -164,7 +163,6 @@ class OtpController extends Controller
                 'message' => $message
             ));
             $results = json_decode(curl_exec($curlHandle), true);
-            curl_close($curlHandle);
 
             // insert otp code
             // if (is_null($otp)) {
@@ -276,7 +274,6 @@ class OtpController extends Controller
                 $results = json_decode($response, true);
             }
 
-            curl_close($curlHandle);
 
             // insert otp code
             // if (is_null($otp)) {
@@ -415,7 +412,6 @@ class OtpController extends Controller
                 'message'   => $message
             ));
             $results = json_decode(curl_exec($curlHandle), true);
-            curl_close($curlHandle);
 
             // insert otp code
             if (is_null($otp)) {
@@ -511,7 +507,6 @@ class OtpController extends Controller
                 'message' => $message
             ));
             $results = json_decode(curl_exec($curlHandle), true);
-            curl_close($curlHandle);
 
             // insert otp code
             if (is_null($otp)) {
@@ -626,7 +621,6 @@ class OtpController extends Controller
                 $results = json_decode($response, true);
             }
 
-            curl_close($curlHandle);
 
             // insert otp code
             if (is_null($otp)) {
@@ -721,7 +715,6 @@ class OtpController extends Controller
                 'message'   => $message
             ));
             $results = json_decode(curl_exec($curlHandle), true);
-            curl_close($curlHandle);
 
             // insert otp code
             if (is_null($otp)) {
@@ -817,7 +810,6 @@ class OtpController extends Controller
                 'message' => $message
             ));
             $results = json_decode(curl_exec($curlHandle), true);
-            curl_close($curlHandle);
 
             // insert otp code
             if (is_null($otp)) {

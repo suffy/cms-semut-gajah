@@ -8,9 +8,9 @@
     <div class="bread-crumb bg-grey-desc">
         <div class="container">
             <span>Products</span>&nbsp;/&nbsp;
-            <a href="{{ url('products/category', $product->category->slug) }}" class="col-blue">{{ ucwords($product->category->name) }}</a>&nbsp;/&nbsp;
-            <a href="#" class="col-blue">{{ ucwords($product->brand) }}</a>&nbsp;/&nbsp;
-            <span>{{ ucwords($product->name) }}</span>
+            <a href="{{ url('products/category', $product->category->slug) }}" class="col-blue">{{ ucwords($product->category->name ?? '') }}</a>&nbsp;/&nbsp;
+            <a href="#" class="col-blue">{{ ucwords($product->brand ?? '') }}</a>&nbsp;/&nbsp;
+            <span>{{ ucwords($product->name ?? '') }}</span>
         </div>
     </div>
 
@@ -39,28 +39,28 @@
                     <div class="col-lg-6">
                         <div class="slider-for">
                             <div class="item">
-                                <img src="{{ asset($product->image) }}" alt="" class="img-fluid " alt="image"  draggable="false">
+                                <img src="{{ asset($product->image ?? '') }}" alt="" class="img-fluid " alt="image"  draggable="false">
                             </div>
                             @foreach($product_image as $row)
                             <div class="item">
-                                <img src="{{ asset($row->path) }}" alt="" class="img-fluid " alt="image"  draggable="false">
+                                <img src="{{ asset($row->path ?? '') }}" alt="" class="img-fluid " alt="image"  draggable="false">
                             </div>
                             @endforeach
                         </div>
 
                         <div class="slider-nav" style="overflow: hidden;">
                             <div class="item">
-                                <img src="{{ asset($product->image) }}" alt="" class="img-fluid " alt="image"  draggable="false">
+                                <img src="{{ asset($product->image ?? '') }}" alt="" class="img-fluid " alt="image"  draggable="false">
                             </div>
                             @foreach($product_image as $row)
                             <div class="item">
-                                <img src="{{ asset($row->path) }}" alt="" class="img-fluid " alt="image"  draggable="false">
+                                <img src="{{ asset($row->path ?? '') }}" alt="" class="img-fluid " alt="image"  draggable="false">
                             </div>
                             @endforeach
                         </div>
                     </div>
                     <div class="col-lg-6">
-                        <h3 class="mb-3">{{ ucwords($product->name) }}</h3>
+                        <h3 class="mb-3">{{ ucwords($product->name ?? '') }}</h3>
                         <h5 class="mb-4">
                             
 
@@ -136,7 +136,7 @@
                                     Category
                                 </div>
                                 <div class="col-8">
-                                    : <a href="{{ url('products/category', $product->category->slug) }}">{{ ucwords($product->category->name) }}</a>
+                                    : <a href="{{ url('products/category', $product->category->slug) }}">{{ ucwords($product->category->name ?? '') }}</a>
                                 </div>
                             </div>
 
@@ -283,7 +283,7 @@
                                 @endif
                                 <div class="box-description">
                                     <a href="{{ url('products', $item->slug) }}">
-                                <img src="{{ asset($item->image) }}" alt="" class="book-img">
+                                <img src="{{ asset($item->image ?? '') }}" alt="" class="book-img">
                                 <div class="book-title-box">
                                     <a href="{{ url('products', $item->slug) }}" class="book-title">
                                         {{ $item->name }}

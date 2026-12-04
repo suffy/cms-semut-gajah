@@ -46,7 +46,7 @@
             </div>
             <div class="box-description">
             <a href="{{ url('products', $item->slug) }}">
-            <img src="{{ asset($item->image) }}" alt="" class="w-100 book-img">
+            <img src="{{ asset($item->image ?? '') }}" alt="" class="w-100 book-img">
             <div class="book-title-box">
                 <div class="book-title">
                     {{ $item->name }}

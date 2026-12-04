@@ -13,6 +13,9 @@ use Illuminate\Support\Carbon;
 
 class HourlyCheckOrderCancel extends Command
 {
+    public $order;
+    public $orderDetail;
+    public $user;
     /**
      * The name and signature of the console command.
      *

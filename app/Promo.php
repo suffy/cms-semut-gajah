@@ -4,12 +4,11 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Staudenmeir\EloquentEagerLimit\HasEagerLimit;
 
 class Promo extends Model
 {    
-    use SoftDeletes, HasEagerLimit;
-    protected $dates =['deleted_at'];
+    use SoftDeletes;
+    protected $casts = ['deleted_at' => 'datetime'];
     protected $table = "promos";
     protected $appends = ["kategori_reward", "spesial"];
     protected $guarded = [];

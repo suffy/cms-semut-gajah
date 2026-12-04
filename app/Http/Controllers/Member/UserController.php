@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Intervention\Image\ImageManagerStatic as Image;
+use Intervention\Image\Laravel\Facades\Image as Image;
 use App\User;
 use Session;
 class UserController extends Controller
@@ -51,8 +51,8 @@ class UserController extends Controller
                 $ext = $file->getClientOriginalExtension();
 
                 $newName = "photo" . date('YmdHis') . "." . $ext;
-                $img = Image::make($file->getRealPath());
-                $img->save(('images/user/' . $newName));
+                $img = Image::read($file->getRealPath());
+                $img->save(('images/user/' . $newName), quality: 90);
 
                 $user->photo = 'images/user/' . $newName;
 

@@ -51,7 +51,7 @@
                                                             {{$u->message}}
                                                             @endif
                                                         </td>
-                                                        <td>{{ Carbon\Carbon::parse($u->contact_time)->formatLocalized('%A, %d %B %Y %H:%I:%S')}}</td>
+                                                        <td>{{ Carbon\Carbon::parse($u->contact_time)->format('l, d F Y H:h:s')}}</td>
                                                         <td width="150px">
                                                             <a href="{{url('admin/delete-contact/'.$u->id)}}" class="btn btn-red btn-xs">Delete</a>
                                                         </td>

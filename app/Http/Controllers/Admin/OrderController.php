@@ -19,12 +19,12 @@ use App\ShoppingCart;
 use App\UserAddress;
 use PDF;
 use Carbon\Carbon;
-use Intervention\Image\ImageManagerStatic as Image;
+use Intervention\Image\Laravel\Facades\Image as Image;
 use Illuminate\Support\Facades\Auth;
-use LaravelFCM\Message\OptionsBuilder;
-use LaravelFCM\Message\PayloadDataBuilder;
-use LaravelFCM\Message\PayloadNotificationBuilder;
-use FCM;
+use App\Support\Fcm\OptionsBuilder;
+use App\Support\Fcm\PayloadDataBuilder;
+use App\Support\Fcm\PayloadNotificationBuilder;
+use App\Support\Fcm\FCM;
 use Illuminate\Support\Facades\Http;
 use Excel;
 use App\Services\ClientService;
@@ -114,7 +114,7 @@ class OrderController extends Controller
 
 	public function indexOld(Request $request)
 	{
-		$valsearch = preg_replace('/[^A-Za-z0-9 ]/', '', $request->input('search'));
+		$valsearch = preg_replace('/[^A-Za-z0-9 ]/', '', (string) $request->input('search'));
         if($valsearch==""||$valsearch=="0"){
             $q_search = "";
         }else{
@@ -376,8 +376,8 @@ class OrderController extends Controller
 
              $newName = "resi-".date('Y-m-d-His') . "." . $ext;
 
-             $image_resize = Image::make($file->getRealPath());
-             $image_resize->save(('images/' .$newName));
+             $image_resize = Image::read($file->getRealPath());
+             $image_resize->save(('images/' .$newName), quality: 90);
 
              $trans->photo = $newName;
 
@@ -418,8 +418,8 @@ class OrderController extends Controller
 
     //         $newName = "upload-".date('Y-m-d-His') . "." . $ext;
 
-    //         $image_resize = Image::make($file->getRealPath());
-    //         $image_resize->save(('uploads/' .$newName));
+    //         $image_resize = Image::read($file->getRealPath());
+    //         $image_resize->save(('uploads/' .$newName), quality: 90);
 
     //         $trans->upload = $newName;
     //         $trans->status = 0;
@@ -485,7 +485,7 @@ class OrderController extends Controller
                 "payment_discount_code" => null,
                 "payment_discount" => null,
                 "payment_code" => null,
-                "order_weight" => (double)$request->input('weight'),
+                "order_weight" => (float)$request->input('weight'),
                 "order_distance" => null,
                 "delivery_status" => null,
                 "delivery_fee" => (int)$request->input('delivery-fee'),
@@ -506,7 +506,7 @@ class OrderController extends Controller
 
         $logs->log_time     = Carbon::now();
         $logs->activity     = "new order";
-        $logs->data_content = "customer_id : " . $user_address . ", name : " . $user_address->address_name . ", phone : " . $user_address->address_phone . ", address : " . $user_address->address . ", kelurahan : " . $user_address->kelurahan . ", kecamatan : " . $user_address->kecamatan . ", kota : " . $user_address->kota . ", provinsi : " . $user_address->provinsi . ", kode_pos : " . $user_address->kodepost . ", payment_total : " . (int)$request->input('payment-total') . ", order_weight : " . (double)$request->input('weight') . ", delivery_fee : " . (int)$request->input('delivery_fee') . ", courier : " . $request->input('courier') . ", delivery_service : " . $request->input('ongkir') . ", notes : " . $request->input('notes');
+        $logs->data_content = "customer_id : " . $user_address . ", name : " . $user_address->address_name . ", phone : " . $user_address->address_phone . ", address : " . $user_address->address . ", kelurahan : " . $user_address->kelurahan . ", kecamatan : " . $user_address->kecamatan . ", kota : " . $user_address->kota . ", provinsi : " . $user_address->provinsi . ", kode_pos : " . $user_address->kodepost . ", payment_total : " . (int)$request->input('payment-total') . ", order_weight : " . (float)$request->input('weight') . ", delivery_fee : " . (int)$request->input('delivery_fee') . ", courier : " . $request->input('courier') . ", delivery_service : " . $request->input('ongkir') . ", notes : " . $request->input('notes');
         $logs->table_name   = 'orders';
         $logs->column_name  = 'customer_id, name, phone, address, provinsi, kode_pos, payment_total, order_weight, delivery_fee, courier, delivery_service, notes';
         $logs->from_user    = auth()->user()->id;
@@ -590,7 +590,7 @@ class OrderController extends Controller
 
     // public function reportSales(Request $request)
 	// {
-	// 	$valsearch = preg_replace('/[^A-Za-z0-9 ]/', '', $request->input('search'));
+	// 	$valsearch = preg_replace('/[^A-Za-z0-9 ]/', '', (string) $request->input('search'));
     //     if($valsearch==""||$valsearch=="0"){
     //         $q_search = "";
     //     }else{
@@ -871,7 +871,7 @@ class OrderController extends Controller
 
     public function reportStatistik(Request $request)
 	{
-		$valsearch = preg_replace('/[^A-Za-z0-9 ]/', '', $request->input('search'));
+		$valsearch = preg_replace('/[^A-Za-z0-9 ]/', '', (string) $request->input('search'));
         if($valsearch==""||$valsearch=="0"){
             $q_search = "";
         }else{

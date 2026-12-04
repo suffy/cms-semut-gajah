@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Feature extends Model
 {
     use SoftDeletes;
-    protected $dates =['deleted_at'];
+    protected $casts = ['deleted_at' => 'datetime'];
 
     protected $table = "features";
     protected $guarded = [];

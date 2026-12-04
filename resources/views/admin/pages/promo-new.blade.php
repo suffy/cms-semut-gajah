@@ -425,7 +425,7 @@
                     @foreach($brand as $row => $value)
                         <div class="ml-3 mr-2 col-xs-6">
                             <div class="form-group">
-                                <button class="btn btn-neutral btn-show" data-id="{{$value}}" data-user_role={{$account_role}} data-name="{{$row}}">Pilih {{ ucwords($row) }}</button>
+                                <button class="btn btn-neutral btn-show" data-id="{{$value}}" data-user_role={{$account_role}} data-name="{{$row}}">Pilih {{ ucwords($row ?? '') }}</button>
                             </div>
                         </div>
                     @endforeach

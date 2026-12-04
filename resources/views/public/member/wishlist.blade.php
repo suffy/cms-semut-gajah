@@ -20,7 +20,7 @@
                 @if($item->product)
                 <div class="col-md-4">
                     <div class="book-content product-box">
-                        <img src="{{ asset($item->product->image) }}" alt="" class="w-100 book-img">
+                        <img src="{{ asset($item->product->image ?? '') }}" alt="" class="w-100 book-img">
                         <div class="book-title-box">
                             <a href="{{ url('products', $item->product->slug) }}" class="book-title">
                                 {{ $item->product->name }}

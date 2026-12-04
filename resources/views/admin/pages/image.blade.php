@@ -66,8 +66,8 @@
             @foreach($images as $gallery)
             <div class="col-md-2 col-sm-3" style="padding:0px">
                 <div class="box-border" style="background-size: cover; background-position: center center;">
-                <a class="example-image-link" href="{{asset($gallery->path)}}"  data-lightbox="example-set">
-                    <img class="example-image img-fluid mt-1 mb-1" src="{{asset($gallery->path)}}" alt="" style="height: 100%; object-fit: cover; box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);"/>
+                <a class="example-image-link" href="{{asset($gallery->path ?? '')}}"  data-lightbox="example-set">
+                    <img class="example-image img-fluid mt-1 mb-1" src="{{asset($gallery->path ?? '')}}" alt="" style="height: 100%; object-fit: cover; box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);"/>
                 </a>
                     <div class="action-button">
                         <a href="{{url('admin/images/'.$gallery->id.'/edit')}}" class="btn btn-green btn-sm"><i class="fa fa-edit"></i></a>

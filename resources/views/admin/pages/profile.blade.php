@@ -12,7 +12,7 @@
             @csrf
             @method('put')
 
-            <img src="@if($user->photo != null) {{ asset($user->photo) }} @else {{ asset('no-images.png') }} @endif" width="200px" height="200px">
+            <img src="@if($user->photo != null) {{ asset($user->photo ?? '') }} @else {{ asset('no-images.png') }} @endif" width="200px" height="200px">
             <input type="file" name="photo" id="photo">
             <h4>Account Information</h4>
             <label for="name">Name</label>

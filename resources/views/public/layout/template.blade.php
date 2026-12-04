@@ -32,7 +32,7 @@
     <script src="{{ asset('html/assets/OwlCarousel2/dist/owl.carousel.min.js') }}"></script>
     <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
     @include('sweetalert::alert', ['cdn' => "https://cdn.jsdelivr.net/npm/sweetalert2@9"])
-    @include('sweetalert::alert')
+    @sweetAlert
 
     <!-- ##### JS custom Area Start ##### -->
     @yield('js')

@@ -15,7 +15,7 @@
         @if($user->photo=="")
         <img class="img-thumbnail" id="photo" src="{{asset('images/no-photo.jpg')}}" style="margin: 10px 0; display: block">
         @else
-        <img class="img-thumbnail" id="photo" src="{{asset($user->photo)}}" style=" max-width: 150px; margin: 10px 0; display: block">
+        <img class="img-thumbnail" id="photo" src="{{asset($user->photo ?? '')}}" style=" max-width: 150px; margin: 10px 0; display: block">
         @endif
         <br>
         <input type="file" class="form-control" name="photo">

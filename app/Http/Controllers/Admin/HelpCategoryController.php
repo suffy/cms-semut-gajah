@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Validator;
-use Intervention\Image\ImageManagerStatic as InterImage;
+use Intervention\Image\Laravel\Facades\Image as InterImage;
 
 class HelpCategoryController extends Controller
 {
@@ -85,8 +85,8 @@ class HelpCategoryController extends Controller
 
             $newName = "help-category" . date('YmdHis') . "." . $ext;
 
-            $image_resize = InterImage::make($file->getRealPath());
-            $image_resize->save(('images/help-category/' . $newName));
+            $image_resize = InterImage::read($file->getRealPath());
+            $image_resize->save(('images/help-category/' . $newName), quality: 90);
             $helpCategory->icon = '/images/help-category/'.$newName;
         }
 
@@ -189,8 +189,8 @@ class HelpCategoryController extends Controller
                 }
             }
                 
-            $image_resize = InterImage::make($file->getRealPath());
-            $image_resize->save(('images/help-category/' . $newName));
+            $image_resize = InterImage::read($file->getRealPath());
+            $image_resize->save(('images/help-category/' . $newName), quality: 90);
             $helpCategory->icon = '/images/help-category/'.$newName;
         }
 

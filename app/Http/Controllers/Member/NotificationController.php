@@ -7,10 +7,10 @@ use App\Http\Controllers\Controller;
 use App\Log;
 use App\User;
 use Illuminate\Support\Facades\DB;
-use LaravelFCM\Message\OptionsBuilder;
-use LaravelFCM\Message\PayloadDataBuilder;
-use LaravelFCM\Message\PayloadNotificationBuilder;
-use FCM;
+use App\Support\Fcm\OptionsBuilder;
+use App\Support\Fcm\PayloadDataBuilder;
+use App\Support\Fcm\PayloadNotificationBuilder;
+use App\Support\Fcm\FCM;
 use Illuminate\Support\Facades\Auth;
 
 class NotificationController extends Controller

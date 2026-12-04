@@ -8,7 +8,7 @@ use App\ProductStrata;
 use App\ProductPrice;
 use Carbon\Carbon;
 use Exception;
-use Intervention\Image\ImageManagerStatic as InterImage;
+use Intervention\Image\Laravel\Facades\Image as InterImage;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\DB;
@@ -194,8 +194,8 @@ class DailyProduct extends Command
     //                     //     unlink(public_path() . $product_image); //menghapus file lama
     //                     // }
 
-    //                     $image_resize = InterImage::make($contents);
-    //                     $image_resize->save(('public/images/product/' . $new_name));
+    //                     $image_resize = InterImage::read($contents);
+    //                     $image_resize->save(('public/images/product/' . $new_name), quality: 90);
     //                 } catch (\Exception $e) {
     //                 }
     //             }
@@ -330,8 +330,8 @@ class DailyProduct extends Command
     //                         if (file_exists(public_path() . $old_image)) {
     //                             unlink(public_path() . $old_image); //menghapus file lama
     //                         }
-    //                         $image_resize = InterImage::make($contents);
-    //                         $image_resize->save(('public/images/product/' . $new_name));
+    //                         $image_resize = InterImage::read($contents);
+    //                         $image_resize->save(('public/images/product/' . $new_name), quality: 90);
     //                     } catch (\Exception $e) {
     //                         $this->info($e->getMessage());
     //                     }
@@ -468,7 +468,7 @@ class DailyProduct extends Command
             if ($product['apps_last_updated'] == '0000-00-00 00:00:00') {
                 return true;
             } else {
-                if (Carbon::parse($product['apps_last_updated'])->diffInHours($nowDate) <= 720) {
+                if ((int) abs(Carbon::parse($product['apps_last_updated'])->diffInHours($nowDate)) <= 720) {
                     return true;
                 }
             }
@@ -792,17 +792,14 @@ class DailyProduct extends Command
         // ambil body image
         $contents = $response->body();
 
-        $image_resize = InterImage::make($contents);
+        $image_resize = InterImage::read($contents);
 
-        $image_resize->resize(800, null, function ($constraint) {
-            $constraint->aspectRatio();
-            $constraint->upsize();
-        });
+        $image_resize->scaleDown(width: 800);
 
         $image_resize->save(
             public_path('images/product/' . $new_name),
             80
-        );
+        , quality: 90);
     }
 
     /**

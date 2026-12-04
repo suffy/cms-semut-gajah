@@ -76,19 +76,19 @@
                                                             </td>
                                                             <td>{{$complaint->qty}}</td>
                                                             <td>{{$complaint->option}}</td>
-                                                            {{-- <td><img src="{{asset($complaint->file)}}" alt="file" width="100"></td> --}}
+                                                            {{-- <td><img src="{{asset($complaint->file ?? '')}}" alt="file" width="100"></td> --}}
                                                             <td>
-                                                                created at : {{ Carbon\Carbon::parse($complaint->created_at)->formatLocalized('%A, %d %B %Y %H:%M:%S')}} <br>
+                                                                created at : {{ Carbon\Carbon::parse($complaint->created_at)->format('l, d F Y H:i:s')}} <br>
                                                                 @if($complaint->confirm_at != null && $complaint->status != null) 
-                                                                    confirm at : {{ Carbon\Carbon::parse($complaint->confirm_at)->formatLocalized('%A, %d %B %Y %H:%M:%S')}} <br>
+                                                                    confirm at : {{ Carbon\Carbon::parse($complaint->confirm_at)->format('l, d F Y H:i:s')}} <br>
                                                                 @else
                                                                 @endif
                                                                 @if($complaint->rejected_at != null && $complaint->status != null)
-                                                                    reject at : {{ Carbon\Carbon::parse($complaint->rejected_at)->formatLocalized('%A, %d %B %Y %H:%M:%S')}} <br>
+                                                                    reject at : {{ Carbon\Carbon::parse($complaint->rejected_at)->format('l, d F Y H:i:s')}} <br>
                                                                 @else
                                                                 @endif
                                                                 @if($complaint->send_at != null && $complaint->status != null) 
-                                                                    send at : {{ Carbon\Carbon::parse($complaint->send_at)->formatLocalized('%A, %d %B %Y %H:%M:%S')}}
+                                                                    send at : {{ Carbon\Carbon::parse($complaint->send_at)->format('l, d F Y H:i:s')}}
                                                                 @else
                                                                 @endif
                                                             </td>

@@ -74,7 +74,6 @@ class SendBroadcastWa extends Command
                     'message'   => $message
                 ));
                 $results = json_decode(curl_exec($curlHandle), true);
-                curl_close($curlHandle);
                 
                 $logs   = $this->logs
                 ->create([

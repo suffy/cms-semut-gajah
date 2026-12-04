@@ -6,13 +6,15 @@ use App\Log;
 use App\Product;
 use Carbon\Carbon;
 use Exception;
-use Intervention\Image\ImageManagerStatic as InterImage;
+use Intervention\Image\Laravel\Facades\Image as InterImage;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\DB;
 
 class CheckImage extends Command
 {
+    public $products;
+    public $log;
     /**
      * The name and signature of the console command.
      *
@@ -55,8 +57,8 @@ class CheckImage extends Command
                     // $rel_path = '/images/product/';
                     // $new_name = $row->kodeprod . "." . $info['extension'];
                     // $product_image = $rel_path . $new_name;
-                    // $image_resize = InterImage::make($contents);
-                    // $image_resize->save(('public/images/product/' . $new_name));
+                    // $image_resize = InterImage::read($contents);
+                    // $image_resize->save(('public/images/product/' . $new_name), quality: 90);
                     $this->download($row);
                 } catch(\Exception $e) {
                     $this->info($e->getMessage());
@@ -82,7 +84,7 @@ class CheckImage extends Command
     public function download($row)
     {
         $url = $row->image_backup;
-        $info = pathinfo($url);
+        $info = pathinfo((string) $url);
         $new_name = $row->kodeprod . "." . $info['extension'];
 
         $response = Http::withOptions([
@@ -126,17 +128,14 @@ class CheckImage extends Command
         // ambil body image
         $contents = $response->body();
 
-        $image_resize = InterImage::make($contents);
+        $image_resize = InterImage::read($contents);
 
-        $image_resize->resize(800, null, function ($constraint) {
-            $constraint->aspectRatio();
-            $constraint->upsize();
-        });
+        $image_resize->scaleDown(width: 800);
 
         $image_resize->save(
             public_path('images/product/' . $new_name),
             80
-        );
+        , quality: 90);
     }
 
     // notif wa

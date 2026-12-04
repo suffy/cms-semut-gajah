@@ -34,7 +34,7 @@
             </form>
             
                 
-            <img src="{{ asset($post->featured_image) }}" style="width: 100%" class="card-img-top img-fluid img-responsive" alt="...">
+            <img src="{{ asset($post->featured_image ?? '') }}" style="width: 100%" class="card-img-top img-fluid img-responsive" alt="...">
             <p class="card-text">{!! $post->content !!}</p>
 
             <hr>
@@ -64,7 +64,7 @@
                     @foreach ($newest as $item)
                         <div class="article-list">
                             <div class="img-list">
-                                <img src="{{asset($item->featured_image)}}" class="img-fluid">
+                                <img src="{{asset($item->featured_image ?? '')}}" class="img-fluid">
                             </div>
                             <div class="list-content">
                                 <a href="{{url('blog/'.$item->slug)}}">{{$item->title}}</a>

@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Log;
 use App\Menu;
 use Carbon\Carbon;
-use Intervention\Image\ImageManagerStatic as InterImage;
+use Intervention\Image\Laravel\Facades\Image as InterImage;
 
 class CategoryController extends Controller
 {
@@ -149,8 +149,8 @@ class CategoryController extends Controller
 
                 $newName = "category" . date('YmdHis') . "." . $ext;
 
-                $image_resize = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/' . $newName));
+                $image_resize = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/' . $newName), quality: 90);
                 $category->icon = '/images/'.$newName;
                 $category->save();
 
@@ -221,8 +221,8 @@ class CategoryController extends Controller
                         }
                     }
 
-                    $image_resize = InterImage::make($file->getRealPath());
-                    $image_resize->save(('images/' . $newName));
+                    $image_resize = InterImage::read($file->getRealPath());
+                    $image_resize->save(('images/' . $newName), quality: 90);
                     $category->icon = '/images/' . $newName;
 
                 }

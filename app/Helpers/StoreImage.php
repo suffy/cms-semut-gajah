@@ -2,16 +2,16 @@
 namespace App\Helpers;
 
 use Illuminate\Support\Facades\DB;
-use Image;
+use Intervention\Image\Laravel\Facades\Image;
 use File;
 
 class StoreImage {
-    public static function saveImage($request, $name=null, $slug, $form_name)
+    public static function saveImage($request, $name, $slug, $form_name)
     {
     	$file       = $request->file($form_name);
         $ext        = $file->getClientOriginalExtension();
 	    $filename   = strtolower(str_replace(array(' ', '&', '.'), array('-', '', ''), $slug)). '.' . $ext;
-        $image_resize = Image::make($file->getRealPath());
+        $image_resize = Image::read($file->getRealPath());
 
             if(is_null($name)){
                 $path = 'images/';

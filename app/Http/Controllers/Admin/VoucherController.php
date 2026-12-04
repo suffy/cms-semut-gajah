@@ -9,7 +9,7 @@ use App\Voucher;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Intervention\Image\ImageManagerStatic as InterImage;
+use Intervention\Image\Laravel\Facades\Image as InterImage;
 
 class VoucherController extends Controller
 {
@@ -32,7 +32,7 @@ class VoucherController extends Controller
     {
         
         $voucher = $this->voucher::query();
-        $valsearch = preg_replace('/[^A-Za-z0-9 ]/', '', $request->input('search'));
+        $valsearch = preg_replace('/[^A-Za-z0-9 ]/', '', (string) $request->input('search'));
 
         if($request->has('search')){
             $voucher = $voucher->where('code', 'like', '%'.$valsearch.'%');
@@ -132,8 +132,8 @@ class VoucherController extends Controller
     
                 $newName = "voucher" . date('YmdHis') . "." . $ext;
     
-                $image_resize = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/voucher/' . $newName));
+                $image_resize = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/voucher/' . $newName), quality: 90);
                 $vouc->file = '/images/voucher/'.$newName;
             }
 
@@ -270,8 +270,8 @@ class VoucherController extends Controller
     
                 $newName = "voucher" . date('YmdHis') . "." . $ext;
     
-                $image_resize = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/voucher/' . $newName));
+                $image_resize = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/voucher/' . $newName), quality: 90);
                 $vouc->file = '/images/voucher/'.$newName;
             }
 

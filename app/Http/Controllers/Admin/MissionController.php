@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Validator;
 
 class MissionController extends Controller
 {
+    public $logs;
     protected $mission, $missionTask, $product, $log, $user, $missionUser;
     public function __construct(Mission $mission, MissionTask $missionTask, Product $product, Log $log, User $user, MissionUser $missionUser)
     {

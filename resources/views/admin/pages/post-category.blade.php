@@ -39,7 +39,7 @@
                                         <td>
                                         @if($s->icon)
                                         <div style="width: 100%; text-align: center">
-                                        <img src="{{asset($s->icon)}}" class="img-fluid" style="max-width: 100px; max-height: 100px; object-fit: cover; margin: auto">
+                                        <img src="{{asset($s->icon ?? '')}}" class="img-fluid" style="max-width: 100px; max-height: 100px; object-fit: cover; margin: auto">
                                         </div>
                                         <br>
                                         @endif
@@ -56,7 +56,7 @@
                                                data-parent="{{$s->category_parent}}"
                                                data-status="{{$s->status}}"
                                                data-update="{{ route('admin.post-categories.update',$s->id) }}"
-                                               data-icon="{{asset($s->icon)}}">Edit</a>
+                                               data-icon="{{asset($s->icon ?? '')}}">Edit</a>
                                             <form action="{{ url('admin/post-categories/'.$s->id) }}" method="post" style="display: inline-block;" onsubmit="return confirm('Do you really delete Data?');">
                                                 @method('delete')
                                                 @csrf

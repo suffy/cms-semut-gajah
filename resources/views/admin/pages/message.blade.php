@@ -63,7 +63,7 @@
                                                             <td>{{$message->phone}}</td>
                                                             <td>{{$message->subject}}</td>
                                                             <td>{{$message->message}}</td>
-                                                            <td>{{ Carbon\Carbon::parse($message->created_at)->formatLocalized('%A, %d %B %Y %H:%I:%S')}}</td>
+                                                            <td>{{ Carbon\Carbon::parse($message->created_at)->format('l, d F Y H:h:s')}}</td>
                                                             <td width="150px">
                                                                 <a href="#" class="btn btn-sm btn-success mx-1 btn-read" data-id="{{$message->id}}" id="btn-read-{{$message->id}}">Read</a>
                                                                 <form method="post" enctype="multipart/form-data" action="{{url('manager/messages/'.$message->id)}}">

@@ -9,7 +9,7 @@ use App\Log;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\File; 
 use Illuminate\Support\Facades\Validator;
-use Intervention\Image\ImageManagerStatic as InterImage;
+use Intervention\Image\Laravel\Facades\Image as InterImage;
 
 class RedeemPointController extends Controller
 {
@@ -81,8 +81,8 @@ class RedeemPointController extends Controller
 
                     $newName = $product->id . "." . $ext;
         
-                    $image_resize = InterImage::make($file->getRealPath());
-                    $image_resize->save(('images/product/' . $newName));
+                    $image_resize = InterImage::read($file->getRealPath());
+                    $image_resize->save(('images/product/' . $newName), quality: 90);
                     $product->image = '/images/product/'.$newName;
                 }
 
@@ -158,8 +158,8 @@ class RedeemPointController extends Controller
     
                     $newName = $product->id . "." . $ext;
         
-                    $image_resize = InterImage::make($file->getRealPath());
-                    $image_resize->save(('images/product/' . $newName));
+                    $image_resize = InterImage::read($file->getRealPath());
+                    $image_resize->save(('images/product/' . $newName), quality: 90);
                     $product->image = '/images/product/'.$newName;
                 }
     

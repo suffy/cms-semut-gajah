@@ -36,7 +36,7 @@
                                         <tr>
                                             <td class="text-center">{{$no++}}</td>
                                             <td>
-                                                <img src="{{asset($offer->icon)}}" class="img-fluid" style="max-width: 200px">
+                                                <img src="{{asset($offer->icon ?? '')}}" class="img-fluid" style="max-width: 200px">
                                             </td>
                                             <td>{{$offer->title}}</td>
                                             <td>{!! substr($offer->description, 0, 200) !!}</td>
@@ -67,7 +67,7 @@
                                                    data-start_time="{{substr($offer->day_start, 11, 16)}}"
                                                    data-end="{{substr($offer->day_end, 0, 10)}}"
                                                    data-end_time="{{substr($offer->day_end, 11, 16)}}"
-                                                   data-icon="{{asset($offer->icon)}}"
+                                                   data-icon="{{asset($offer->icon ?? '')}}"
                                                    data-location="{{$offer->location}}"
                                                    data-status="{{$offer->status}}">Edit</a></li>
                                                     <li><a href="@if(auth()->user()->account_role == 'manager'){{url('manager/delete-offers/'.$offer->id)}}@else{{url('superadmin/delete-offers/'.$offer->id)}}@endif" class="dropdown-item" onclick="return confirm('Yakin Akan Menghapus Data ?');">Delete</a></li>

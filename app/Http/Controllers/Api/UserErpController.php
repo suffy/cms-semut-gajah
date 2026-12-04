@@ -12,10 +12,11 @@ use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
-use Tymon\JWTAuth\Facades\JWTAuth;
+use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 
 class UserErpController extends Controller
 {
+    public $notification;
 
     protected $users, $userAddress, $logs;
 
@@ -162,7 +163,6 @@ class UserErpController extends Controller
                     'message' => $message
                 ));
                 json_decode(curl_exec($curlHandle), true);
-                curl_close($curlHandle); 
             }
 
             // logs

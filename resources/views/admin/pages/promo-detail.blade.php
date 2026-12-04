@@ -63,8 +63,8 @@
                             Potongan Harga & Bonus Product
                         @endif
                     </p>
-                    <p><b>Promo Mulai</b> : {{ Carbon\Carbon::parse($promo->start)->formatLocalized('%A, %d %B %Y')}}</p>
-                    <p><b>Promo Berakhir</b> : {{ Carbon\Carbon::parse($promo->end)->formatLocalized('%A, %d %B %Y')}}</p>
+                    <p><b>Promo Mulai</b> : {{ Carbon\Carbon::parse($promo->start)->format('l, d F Y')}}</p>
+                    <p><b>Promo Berakhir</b> : {{ Carbon\Carbon::parse($promo->end)->format('l, d F Y')}}</p>
                     <br><br>
                     <h3><b>Reward</b> :
                         @if($promo->category == 1) 

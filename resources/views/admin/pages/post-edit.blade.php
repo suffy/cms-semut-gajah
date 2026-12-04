@@ -129,7 +129,7 @@
             </header>
             <div class="card-body">
 
-                <img id="blah" src="{{asset($post->featured_image)}}" alt="your image" class="img-fluid"/><br><br>
+                <img id="blah" src="{{asset($post->featured_image ?? '')}}" alt="your image" class="img-fluid"/><br><br>
                 <input type='file' id="imgInp" class="file" name="featured_image"/>
 
                 <script>

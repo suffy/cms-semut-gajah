@@ -34,7 +34,7 @@
         @foreach ($post as $posts)
         <div class="col-md-4">
             <div class="card">
-                <img src="{{ asset($posts->featured_image) }}" class="card-img-top img-fluid img-responsive" alt="...">
+                <img src="{{ asset($posts->featured_image ?? '') }}" class="card-img-top img-fluid img-responsive" alt="...">
                 <div class="card-body">
                     <form action="{{url('blog')}} ">
                         <input type="hidden" name="category" value="{{ $posts->category->id }}">

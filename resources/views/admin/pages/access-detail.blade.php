@@ -21,7 +21,7 @@
                     @if($user->photo=="")
                     <img src="{{asset('images/no-photo.jpg')}}" class="img-fluid">
                     @else
-                    <img src="{{asset($user->photo)}}" class="img-fluid">
+                    <img src="{{asset($user->photo ?? '')}}" class="img-fluid">
                     @endif
                     <hr>
 

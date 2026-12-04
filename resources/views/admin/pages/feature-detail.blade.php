@@ -23,7 +23,7 @@
             <div class="form-group row">
                 <label class="col-sm-12 col-form-label">Icon</label>
                 <div class="col-sm-6">
-                    <img src="{{asset($feature->icon)}}" width="150"><br><br>
+                    <img src="{{asset($feature->icon ?? '')}}" width="150"><br><br>
                     <input type="file" name="icon" value="">
                 </div>
             </div>

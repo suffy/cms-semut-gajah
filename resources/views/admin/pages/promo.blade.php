@@ -205,10 +205,10 @@
                                         @endif
                                     </td>
                                     <td class="align-middle">
-                                        {{ Carbon\Carbon::parse($row->start)->formatLocalized('%A, %d %B %Y')}}
+                                        {{ Carbon\Carbon::parse($row->start)->format('l, d F Y')}}
                                     </td>
                                     <td class="align-middle">
-                                        {{ Carbon\Carbon::parse($row->end)->formatLocalized('%A, %d %B %Y')}}
+                                        {{ Carbon\Carbon::parse($row->end)->format('l, d F Y')}}
                                     </td>
                                     <td class="align-middle">
                                         @if($row->category == 1) 

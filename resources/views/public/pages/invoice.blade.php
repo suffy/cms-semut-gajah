@@ -47,7 +47,7 @@
                             <a href="">
                                 <div class="row">
                                     <div class="col-2">
-                                        <img src="{{ asset($row->data_product->image) }}" alt="" class="w-100 p-1" style="border: solid 1px #ddd;">
+                                        <img src="{{ asset($row->data_product->image ?? '') }}" alt="" class="w-100 p-1" style="border: solid 1px #ddd;">
                                     </div>
                                     <div class="col-8 fs-8">
                                         {{$row->data_product->name}} <br>

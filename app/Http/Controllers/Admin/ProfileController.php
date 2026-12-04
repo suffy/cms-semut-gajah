@@ -7,7 +7,7 @@ use App\Log;
 use App\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Intervention\Image\ImageManagerStatic as Image;
+use Intervention\Image\Laravel\Facades\Image as Image;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
 
@@ -45,8 +45,8 @@ class ProfileController extends Controller
 
             $newName = "profile" . date('YmdHis') . "." . $ext;
 
-            $image_resize = Image::make($file->getRealPath());
-            $image_resize->save(public_path('images/profile/' . $newName));
+            $image_resize = Image::read($file->getRealPath());
+            $image_resize->save(public_path('images/profile/' . $newName), quality: 90);
 
             $user->photo = '/images/profile/' . $newName;
 

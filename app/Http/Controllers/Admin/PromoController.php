@@ -14,10 +14,11 @@ use Carbon\Carbon;
 use Dotenv\Loader\Value;
 use Illuminate\Support\Facades\File; 
 use Illuminate\Support\Facades\Validator;
-use Intervention\Image\ImageManagerStatic as InterImage;
+use Intervention\Image\Laravel\Facades\Image as InterImage;
 
 class PromoController extends Controller
 {
+    public $shoppingCarts;
     protected $product, $promo, $promo_sku, $promo_reward, $logs, $shoppingCart;
     public function __construct(Product $product, Promo $promo, PromoSku $promo_sku, PromoReward $promo_reward, Log $log, ShoppingCart $shoppingCart)
     {
@@ -201,8 +202,8 @@ class PromoController extends Controller
 
                 $newName = "banner" . date('YmdHis') . "." . $ext;
     
-                $image_resize = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/promo/' . $newName));
+                $image_resize = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/promo/' . $newName), quality: 90);
                 $promo->banner = '/images/promo/'.$newName;
             }
     
@@ -382,8 +383,8 @@ class PromoController extends Controller
                 }
                 $newName = "banner" . date('YmdHis') . "." . $ext;
     
-                $image_resize   = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/promo/' . $newName));
+                $image_resize   = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/promo/' . $newName), quality: 90);
                 $promo->banner  = '/images/promo/'.$newName;
             }
             $save = $promo->save();
@@ -738,8 +739,8 @@ class PromoController extends Controller
 
                 $newName = "banner" . date('YmdHis') . "." . $ext;
     
-                $image_resize = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/promo/' . $newName));
+                $image_resize = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/promo/' . $newName), quality: 90);
                 $promo->banner = '/images/promo/'.$newName;
             }
 
@@ -817,8 +818,8 @@ class PromoController extends Controller
                 }
                 $newName = "banner" . date('YmdHis') . "." . $ext;
     
-                $image_resize   = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/promo/' . $newName));
+                $image_resize   = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/promo/' . $newName), quality: 90);
                 $promo->banner  = '/images/promo/'.$newName;
             }
             $save = $promo->save();
@@ -906,8 +907,8 @@ class PromoController extends Controller
                 }
                 $newName = "banner" . date('YmdHis') . "." . $ext;
 
-                $image_resize   = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/promo/' . $newName));
+                $image_resize   = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/promo/' . $newName), quality: 90);
                 $promo->banner  = '/images/promo/'.$newName;
             }
             $save = $promo->save();

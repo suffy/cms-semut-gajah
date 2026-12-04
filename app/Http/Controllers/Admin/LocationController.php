@@ -20,7 +20,7 @@ class LocationController extends Controller
     }
     public function index(Request $request)
     {
-        $valsearch = preg_replace('/[^A-Za-z0-9 ]/', '', $request->input('search'));
+        $valsearch = preg_replace('/[^A-Za-z0-9 ]/', '', (string) $request->input('search'));
 
         if ($valsearch == "" || $valsearch == "0") {
             $q_search = "";

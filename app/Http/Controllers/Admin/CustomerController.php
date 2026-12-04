@@ -21,7 +21,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\DB;
-use Intervention\Image\ImageManagerStatic as InterImage;
+use Intervention\Image\Laravel\Facades\Image as InterImage;
 
 
 class CustomerController extends Controller
@@ -640,11 +640,11 @@ class CustomerController extends Controller
             $photo = $request->file('photo');
             $ext = $photo->getClientOriginalExtension();
             $new_name = $request->edit_name . "-" . date('Ymd-His') . "." . $ext;
-            $image_resize = InterImage::make($photo->getRealPath());
+            $image_resize = InterImage::read($photo->getRealPath());
             if (file_exists(public_path() . $request->edit_old)) {
                 unlink(public_path() . $request->edit_old); //menghapus file lama
             }
-            $image_resize->save(("$request->edit_directory/" . $new_name));
+            $image_resize->save(("$request->edit_directory/" . $new_name), quality: 90);
 
             $update = $this->users->whereId($request->edit_id)->update([
                 $request->edit_tipe => "/$request->edit_directory/" . $new_name,

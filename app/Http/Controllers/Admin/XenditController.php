@@ -76,7 +76,6 @@ class XenditController extends Controller
         $response = curl_exec($curl);
         $err = curl_error($curl);
 
-        curl_close($curl);
 
         // $data = '{"id":"62a69ca06750c837b884ede3","created":"2022-06-13T02:10:40.852Z","updated":"2022-06-13T02:10:42.766Z","email":"testing9diy98@semutgajah.com","type":"OWNED","public_profile":{"business_name":"DIY TESTING"},"country":"ID","status":"REGISTERED"}';
 

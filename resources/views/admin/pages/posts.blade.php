@@ -41,7 +41,7 @@
                                     <tr>
                                         <td>{{$loop->iteration+($post->currentpage() - 1) * $post->perPage()}}</td>
                                         <td>
-                                            <!-- <div class="image-outer" style="background-image: url({{asset($row->featured_image)}}); background-size: cover; background-position: center center">
+                                            <!-- <div class="image-outer" style="background-image: url({{asset($row->featured_image ?? '')}}); background-size: cover; background-position: center center">
                                             </div> -->
                                             @if ($row->featured_image == null)
                                             <div>
@@ -51,8 +51,8 @@
                                             </div>
                                             @else
                                                 <div>
-                                                    <a class="example-image-link" href="{{asset($row->featured_image)}}"  data-lightbox="example-set">
-                                                        <img class="example-image img-fluid mt-1 mb-1" src="{{asset($row->featured_image)}}" alt="" style="width: 150px; height: 50px; object-fit: cover; box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);"/>
+                                                    <a class="example-image-link" href="{{asset($row->featured_image ?? '')}}"  data-lightbox="example-set">
+                                                        <img class="example-image img-fluid mt-1 mb-1" src="{{asset($row->featured_image ?? '')}}" alt="" style="width: 150px; height: 50px; object-fit: cover; box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);"/>
                                                     </a>
                                                 </div>
                                             @endif

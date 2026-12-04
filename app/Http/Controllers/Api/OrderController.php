@@ -23,15 +23,16 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
-use Intervention\Image\ImageManagerStatic as InterImage;
-use Tymon\JWTAuth\Exceptions\JWTException;
-use Tymon\JWTAuth\Exceptions\TokenExpiredException;
-use Tymon\JWTAuth\Exceptions\TokenInvalidException;
-use Tymon\JWTAuth\Facades\JWTAuth;
+use Intervention\Image\Laravel\Facades\Image as InterImage;
+use PHPOpenSourceSaver\JWTAuth\Exceptions\JWTException;
+use PHPOpenSourceSaver\JWTAuth\Exceptions\TokenExpiredException;
+use PHPOpenSourceSaver\JWTAuth\Exceptions\TokenInvalidException;
+use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 use App\Services\ClientService;
 use Illuminate\Support\Str;
 class OrderController extends Controller
 {
+    public $pointHistory;
     protected $orders, $orderDetail, $users, $userAddress, $logs, $shoppingCarts, $vouchers, $mappingSites, $creditLimit, $orderPromo, $orderPromoReward, $products, $productStrata, $clientService;
 
     public function __construct(Order $order, OrderDetail $orderDetail, User $user, UserAddress $userAddress, Log $log, ShoppingCart $shoppingCart, Voucher $voucher, MappingSite $mappingSite, CreditLimit $creditLimit, PointHistory $pointHistory, Product $product, ProductStrata $productStrata, ClientService $clientService)
@@ -1818,8 +1819,8 @@ class OrderController extends Controller
 
                 $newName = "payment" . date('YmdHis') . "." . $ext;
 
-                $image_resize = InterImage::make($file->getRealPath());
-                $image_resize->save(('images/payment/' . $newName));
+                $image_resize = InterImage::read($file->getRealPath());
+                $image_resize->save(('images/payment/' . $newName), quality: 90);
                 $order->payment_link = '/images/payment/' . $newName;
             }
 

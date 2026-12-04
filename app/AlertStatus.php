@@ -9,6 +9,6 @@ class AlertStatus extends Model
 {
     use SoftDeletes;
     protected $table    = "alert_status";
-    protected $dates    =   ['deleted_at'];
+    protected $casts = ['deleted_at' => 'datetime'];
     protected $guarded  =   [];
 }

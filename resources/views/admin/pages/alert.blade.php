@@ -13,7 +13,7 @@ $account_role = auth()->user()->account_role;
     <div class="card-body">
         @if ($alert)
         @if ($alert->type == "image")
-        <center><img src="{{asset($alert->parameter)}}" class="img img-responsive" width="250px" id="frame"></center>
+        <center><img src="{{asset($alert->parameter ?? '')}}" class="img img-responsive" width="250px" id="frame"></center>
         @endif
         @endif
         <form action="

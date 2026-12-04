@@ -151,7 +151,7 @@
                                                 <td scope="row">{{$loop->iteration}}</td>
                                                 <td>{{ $order->invoice }}</td>
                                                 <td>@foreach($order->data_user->user_address as $user){{ $order->data_user->name }}<br>{{ $user->shop_name }}@endforeach</td>
-                                                <td>{{ ucwords($order->address) }}, {{ ucwords($order->kelurahan) }}, {{ ucwords($order->kecamatan) }}, {{ ucwords($order->kota) }}, {{ ucwords($order->provinsi) }} {{ $order->kode_pos }}</td>
+                                                <td>{{ ucwords($order->address ?? '') }}, {{ ucwords($order->kelurahan ?? '') }}, {{ ucwords($order->kecamatan ?? '') }}, {{ ucwords($order->kota ?? '') }}, {{ ucwords($order->provinsi ?? '') }} {{ $order->kode_pos }}</td>
                                                 <td>{{ strtoupper($order->payment_method) }}</td>
                                                 <td>{{ date('l, d M Y H:m', strtotime($order->order_time)) }}</td>
                                                 <td>{{ $item }}</td>
