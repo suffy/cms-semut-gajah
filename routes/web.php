@@ -313,8 +313,8 @@ Route::group(['middleware' => 'App\Http\Middleware\ManagerMiddleware'], function
         Route::get('/orders-old', 'Admin\OrderController@indexOld');
         Route::get('/order-detail/{id}', 'Admin\OrderController@orderDetail');
         Route::post('/warehouse-assign/{id}', 'Admin\OrderController@warehouseAssign');
-        Route::post('update-detail-order', 'Admin\OrderController@updateStatus')->name('transactions');
-        Route::post('update-resi-order', 'Admin\OrderController@updateResi')->name('transactions');
+        Route::post('update-detail-order', 'Admin\OrderController@updateStatus');
+        Route::post('update-resi-order', 'Admin\OrderController@updateResi');
         Route::get('report-sales', 'Admin\OrderController@reportSales');
         Route::get('report-sales/item/excel', 'Admin\OrderController@reportSalesExcel');
         Route::get('report-sales/transaksi/excel', 'Admin\OrderController@reportSalesTransaksiExcel');
@@ -330,22 +330,22 @@ Route::group(['middleware' => 'App\Http\Middleware\ManagerMiddleware'], function
         Route::get('/users', 'Admin\PageController@pageUsers');
         Route::get('/contacts', 'Admin\MessageController@pageContact');
         Route::get('/complaints', 'Admin\MessageController@pageComplaint');
-        Route::resource('posts', 'Admin\PostController', ['as' => 'admin']);
+        Route::resource('posts', 'Admin\PostController', ['as' => 'manager']);
         Route::post('post-status/{id}', 'Admin\PostController@changeStatus');
-        Route::resource('images', 'Admin\ImageController', ['as' => 'admin']);
+        Route::resource('images', 'Admin\ImageController', ['as' => 'manager']);
         Route::get('/image-lists', 'Admin\ImageController@getImages');
         Route::post('/store-image', 'Admin\ImageController@storeImageAjax');
-        Route::resource('post-categories', 'Admin\PostCategoryController', ['as' => 'admin']);
-        Route::resource('banners', 'Admin\BannerController', ['as' => 'admin']);
+        Route::resource('post-categories', 'Admin\PostCategoryController', ['as' => 'manager']);
+        Route::resource('banners', 'Admin\BannerController', ['as' => 'manager']);
         Route::post('banner-status/{id}', 'Admin\BannerController@changeStatus');
-        Route::resource('social-medias', 'Admin\SocialMediaController', ['as' => 'admin']);
-        Route::resource('partner-logo', 'Admin\PartnerLogoController', ['as' => 'admin']);
-        Route::resource('categories', 'Admin\CategoryController', ['as' => 'admin']);
-        // Route::resource('options', 'Admin\OptionController', ['as' => 'admin']);
-        Route::resource('faqs', 'Admin\FAQController', ['as' => 'admin']);
-        Route::resource('menus', 'Admin\MenuController', ['as' => 'admin']);
+        Route::resource('social-medias', 'Admin\SocialMediaController', ['as' => 'manager']);
+        Route::resource('partner-logo', 'Admin\PartnerLogoController', ['as' => 'manager']);
+        Route::resource('categories', 'Admin\CategoryController', ['as' => 'manager']);
+        // Route::resource('options', 'Admin\OptionController', ['as' => 'manager']);
+        Route::resource('faqs', 'Admin\FAQController', ['as' => 'manager']);
+        Route::resource('menus', 'Admin\MenuController', ['as' => 'manager']);
         Route::post('menu-status/{id}', 'Admin\MenuController@changeStatus');
-        Route::resource('features', 'Admin\FeatureController', ['as' => 'admin']);
+        Route::resource('features', 'Admin\FeatureController', ['as' => 'manager']);
         Route::post('feature-status/{id}', 'Admin\FeatureController@changeStatus');
 
 
@@ -356,10 +356,10 @@ Route::group(['middleware' => 'App\Http\Middleware\ManagerMiddleware'], function
         Route::get('product-rating/', 'Admin\ProductController@productRating');
 
         //Pages
-        Route::resource('pages', 'Admin\PageController', ['as' => 'admin']);
+        Route::resource('pages', 'Admin\PageController', ['as' => 'manager']);
 
         // Products
-        Route::resource('products', 'Admin\ProductController', ['as' => 'admin']);
+        Route::resource('products', 'Admin\ProductController', ['as' => 'manager']);
         Route::get('products/get-image-name/{id}', 'Admin\ProductController@getImageName', ['as' => 'admin']);
         Route::post('products/image/{id}', 'Admin\ProductController@uploadImage', ['as' => 'admin']);
         Route::post('product-multiple-upload', 'Admin\ProductController@multipleUpload', ['as' => 'admin']);
@@ -380,7 +380,7 @@ Route::group(['middleware' => 'App\Http\Middleware\ManagerMiddleware'], function
         Route::post('product/notif', 'Admin\ProductNotifPriceController@send');
 
         // voucher
-        Route::resource('vouchers', 'Admin\VoucherController', ['as' => 'admin']);
+        Route::resource('vouchers', 'Admin\VoucherController', ['as' => 'manager']);
         Route::post('update-product-status', 'Admin\ProductController@updateProductStatus');
 
         // promo
@@ -425,7 +425,7 @@ Route::group(['middleware' => 'App\Http\Middleware\ManagerMiddleware'], function
         Route::post('offers-item-remove', 'Admin\OffersController@removeOffersItem');
         Route::get('offers-detail/{id}', 'Admin\OffersController@detail_offers');
 
-        Route::resource('locations', 'Admin\LocationController', ['as' => 'admin']);
+        Route::resource('locations', 'Admin\LocationController', ['as' => 'manager']);
 
         Route::get('ajax-search-product', 'Admin\ProductController@searchListProduct');
         // User
@@ -441,7 +441,7 @@ Route::group(['middleware' => 'App\Http\Middleware\ManagerMiddleware'], function
 
         // SiteID & Site Name
         Route::get('/mapping-site/fetch_data', 'Admin\MappingSiteController@fetch_data');
-        Route::resource('mapping-site', 'Admin\MappingSiteController', ['as' => 'admin']);
+        Route::resource('mapping-site', 'Admin\MappingSiteController', ['as' => 'manager']);
 
         // Messages
         Route::get('/messages', 'Admin\MessageController@index');
@@ -484,10 +484,10 @@ Route::group(['middleware' => 'App\Http\Middleware\ManagerMiddleware'], function
         Route::get('/jobs', 'Admin\JobController@index');
 
         // help category
-        Route::resource('help-categories', 'Admin\HelpCategoryController', ['as' => 'admin']);
+        Route::resource('help-categories', 'Admin\HelpCategoryController', ['as' => 'manager']);
 
         // help
-        Route::resource('helps', 'Admin\HelpController', ['as' => 'admin']);
+        Route::resource('helps', 'Admin\HelpController', ['as' => 'manager']);
 
         Route::get('/broadcast', 'Admin\BroadcastWAController@index');
         Route::get('/broadcast/create', 'Admin\BroadcastWAController@create');
@@ -611,8 +611,8 @@ Route::group(['middleware' => 'App\Http\Middleware\SuperAdminMiddleware'], funct
         Route::get('/orders-old', 'Admin\OrderController@indexOld');
         Route::get('/order-detail/{id}', 'Admin\OrderController@orderDetail');
         Route::post('/warehouse-assign/{id}', 'Admin\OrderController@warehouseAssign');
-        Route::post('update-detail-order', 'Admin\OrderController@updateStatus')->name('transactions');
-        Route::post('update-resi-order', 'Admin\OrderController@updateResi')->name('transactions');
+        Route::post('update-detail-order', 'Admin\OrderController@updateStatus');
+        Route::post('update-resi-order', 'Admin\OrderController@updateResi');
         Route::get('report-sales', 'Admin\OrderController@reportSales');
         Route::get('report-sales/item/excel', 'Admin\OrderController@reportSalesExcel');
         Route::get('report-sales/transaksi/excel', 'Admin\OrderController@reportSalesTransaksiExcel');
@@ -630,22 +630,22 @@ Route::group(['middleware' => 'App\Http\Middleware\SuperAdminMiddleware'], funct
         Route::get('/users', 'Admin\PageController@pageUsers');
         Route::get('/contacts', 'Admin\MessageController@pageContact');
         Route::get('/complaints', 'Admin\MessageController@pageComplaint');
-        Route::resource('posts', 'Admin\PostController', ['as' => 'admin']);
+        Route::resource('posts', 'Admin\PostController', ['as' => 'superadmin']);
         Route::post('post-status/{id}', 'Admin\PostController@changeStatus');
-        Route::resource('images', 'Admin\ImageController', ['as' => 'admin']);
+        Route::resource('images', 'Admin\ImageController', ['as' => 'superadmin']);
         Route::get('/image-lists', 'Admin\ImageController@getImages');
         Route::post('/store-image', 'Admin\ImageController@storeImageAjax');
-        Route::resource('post-categories', 'Admin\PostCategoryController', ['as' => 'admin']);
-        Route::resource('banners', 'Admin\BannerController', ['as' => 'admin']);
+        Route::resource('post-categories', 'Admin\PostCategoryController', ['as' => 'superadmin']);
+        Route::resource('banners', 'Admin\BannerController', ['as' => 'superadmin']);
         Route::post('banner-status/{id}', 'Admin\BannerController@changeStatus');
-        Route::resource('social-medias', 'Admin\SocialMediaController', ['as' => 'admin']);
-        Route::resource('partner-logo', 'Admin\PartnerLogoController', ['as' => 'admin']);
-        Route::resource('categories', 'Admin\CategoryController', ['as' => 'admin']);
-        // Route::resource('options', 'Admin\OptionController', ['as' => 'admin']);
-        Route::resource('faqs', 'Admin\FAQController', ['as' => 'admin']);
-        Route::resource('menus', 'Admin\MenuController', ['as' => 'admin']);
+        Route::resource('social-medias', 'Admin\SocialMediaController', ['as' => 'superadmin']);
+        Route::resource('partner-logo', 'Admin\PartnerLogoController', ['as' => 'superadmin']);
+        Route::resource('categories', 'Admin\CategoryController', ['as' => 'superadmin']);
+        // Route::resource('options', 'Admin\OptionController', ['as' => 'superadmin']);
+        Route::resource('faqs', 'Admin\FAQController', ['as' => 'superadmin']);
+        Route::resource('menus', 'Admin\MenuController', ['as' => 'superadmin']);
         Route::post('menu-status/{id}', 'Admin\MenuController@changeStatus');
-        Route::resource('features', 'Admin\FeatureController', ['as' => 'admin']);
+        Route::resource('features', 'Admin\FeatureController', ['as' => 'superadmin']);
         Route::post('feature-status/{id}', 'Admin\FeatureController@changeStatus');
 
 
@@ -656,10 +656,10 @@ Route::group(['middleware' => 'App\Http\Middleware\SuperAdminMiddleware'], funct
         Route::get('product-rating/', 'Admin\ProductController@productRating');
 
         //Pages
-        Route::resource('pages', 'Admin\PageController', ['as' => 'admin']);
+        Route::resource('pages', 'Admin\PageController', ['as' => 'superadmin']);
 
         // Products
-        Route::resource('products', 'Admin\ProductController', ['as' => 'admin']);
+        Route::resource('products', 'Admin\ProductController', ['as' => 'superadmin']);
         Route::post('product-multiple-upload', 'Admin\ProductController@multipleUpload', ['as' => 'admin']);
         Route::delete('delete-product-image/{id}', 'Admin\ProductController@imageDestroy', ['as' => 'admin']);
         Route::post('store-product-stock', 'Admin\ProductController@storeProductStock', ['as' => 'admin']);
@@ -674,7 +674,7 @@ Route::group(['middleware' => 'App\Http\Middleware\SuperAdminMiddleware'], funct
         Route::get('product/availability', 'Admin\ProductController@availability', ['as' => 'admin']);
         Route::get('product/availability/{site_code}', 'Admin\ProductController@siteCode', ['as' => 'admin']);
 
-        Route::resource('vouchers', 'Admin\VoucherController', ['as' => 'admin']);
+        Route::resource('vouchers', 'Admin\VoucherController', ['as' => 'superadmin']);
         Route::post('update-product-status', 'Admin\ProductController@updateProductStatus');
 
         // promo
@@ -718,7 +718,7 @@ Route::group(['middleware' => 'App\Http\Middleware\SuperAdminMiddleware'], funct
         Route::post('offers-item-remove', 'Admin\OffersController@removeOffersItem');
         Route::get('offers-detail/{id}', 'Admin\OffersController@detail_offers');
 
-        Route::resource('locations', 'Admin\LocationController', ['as' => 'admin']);
+        Route::resource('locations', 'Admin\LocationController', ['as' => 'superadmin']);
 
         Route::get('ajax-search-product', 'Admin\ProductController@searchListProduct');
 
@@ -740,14 +740,14 @@ Route::group(['middleware' => 'App\Http\Middleware\SuperAdminMiddleware'], funct
         Route::get('/jobs', 'Admin\JobController@index');
 
         // help category
-        Route::resource('help-categories', 'Admin\HelpCategoryController', ['as' => 'admin']);
+        Route::resource('help-categories', 'Admin\HelpCategoryController', ['as' => 'superadmin']);
 
         // help
-        Route::resource('helps', 'Admin\HelpController', ['as' => 'admin']);
+        Route::resource('helps', 'Admin\HelpController', ['as' => 'superadmin']);
 
         // SiteID & Site Name
         Route::get('/mapping-site/fetch_data', 'Admin\MappingSiteController@fetch_data');
-        Route::resource('mapping-site', 'Admin\MappingSiteController', ['as' => 'admin']);
+        Route::resource('mapping-site', 'Admin\MappingSiteController', ['as' => 'superadmin']);
 
         // Messages
         Route::get('/messages', 'Admin\MessageController@index');
@@ -843,8 +843,8 @@ Route::group(['middleware' => 'App\Http\Middleware\AdminMiddleware'], function (
         Route::get('/orders-old', 'Admin\OrderController@indexOld');
         Route::get('/order-detail/{id}', 'Admin\OrderController@orderDetail');
         Route::post('/warehouse-assign/{id}', 'Admin\OrderController@warehouseAssign');
-        Route::post('update-detail-order', 'Admin\OrderController@updateStatus')->name('transactions');
-        Route::post('update-resi-order', 'Admin\OrderController@updateResi')->name('transactions');
+        Route::post('update-detail-order', 'Admin\OrderController@updateStatus');
+        Route::post('update-resi-order', 'Admin\OrderController@updateResi');
         Route::get('report-sales', 'Admin\OrderController@reportSales');
         Route::get('report-sales/item', 'Admin\OrderController@reportSalesItem');
         Route::get('report-sales/transaksi', 'Admin\OrderController@reportSalesTransaksi');
@@ -987,8 +987,8 @@ Route::group(['middleware' => 'App\Http\Middleware\DistributorMiddleware'], func
         Route::get('/orders-old', 'Distributor\OrderController@indexOld');
         Route::get('/order-detail/{id}', 'Distributor\OrderController@orderDetail');
         Route::post('/warehouse-assign/{id}', 'Distributor\OrderController@warehouseAssign');
-        Route::post('update-detail-order', 'Distributor\OrderController@updateStatus')->name('transactions');
-        Route::post('update-resi-order', 'Distributor\OrderController@updateResi')->name('transactions');
+        Route::post('update-detail-order', 'Distributor\OrderController@updateStatus');
+        Route::post('update-resi-order', 'Distributor\OrderController@updateResi');
         Route::get('report-sales', 'Distributor\OrderController@reportSales');
         Route::get('report-sales/item/excel', 'Distributor\OrderController@reportSalesExcel');
         Route::get('report-sales/transaksi/excel', 'Distributor\OrderController@reportSalesTransaksiExcel');
@@ -1004,22 +1004,22 @@ Route::group(['middleware' => 'App\Http\Middleware\DistributorMiddleware'], func
         Route::get('/users', 'Admin\PageController@pageUsers');
         Route::get('/contacts', 'Admin\MessageController@pageContact');
         Route::get('/complaints', 'Distributor\MessageController@pageComplaint');
-        Route::resource('posts', 'Admin\PostController', ['as' => 'admin']);
+        Route::resource('posts', 'Admin\PostController', ['as' => 'distributor']);
         Route::post('post-status/{id}', 'Admin\PostController@changeStatus');
-        Route::resource('images', 'Admin\ImageController', ['as' => 'admin']);
+        Route::resource('images', 'Admin\ImageController', ['as' => 'distributor']);
         Route::get('/image-lists', 'Admin\ImageController@getImages');
         Route::post('/store-image', 'Admin\ImageController@storeImageAjax');
-        Route::resource('post-categories', 'Admin\PostCategoryController', ['as' => 'admin']);
-        Route::resource('banners', 'Admin\BannerController', ['as' => 'admin']);
+        Route::resource('post-categories', 'Admin\PostCategoryController', ['as' => 'distributor']);
+        Route::resource('banners', 'Admin\BannerController', ['as' => 'distributor']);
         Route::post('banner-status/{id}', 'Admin\BannerController@changeStatus');
-        Route::resource('social-medias', 'Admin\SocialMediaController', ['as' => 'admin']);
-        Route::resource('partner-logo', 'Admin\PartnerLogoController', ['as' => 'admin']);
-        Route::resource('categories', 'Admin\CategoryController', ['as' => 'admin']);
-        // Route::resource('options', 'Admin\OptionController', ['as' => 'admin']);
-        Route::resource('faqs', 'Admin\FAQController', ['as' => 'admin']);
-        Route::resource('menus', 'Admin\MenuController', ['as' => 'admin']);
+        Route::resource('social-medias', 'Admin\SocialMediaController', ['as' => 'distributor']);
+        Route::resource('partner-logo', 'Admin\PartnerLogoController', ['as' => 'distributor']);
+        Route::resource('categories', 'Admin\CategoryController', ['as' => 'distributor']);
+        // Route::resource('options', 'Admin\OptionController', ['as' => 'distributor']);
+        Route::resource('faqs', 'Admin\FAQController', ['as' => 'distributor']);
+        Route::resource('menus', 'Admin\MenuController', ['as' => 'distributor']);
         Route::post('menu-status/{id}', 'Admin\MenuController@changeStatus');
-        Route::resource('features', 'Admin\FeatureController', ['as' => 'admin']);
+        Route::resource('features', 'Admin\FeatureController', ['as' => 'distributor']);
         Route::post('feature-status/{id}', 'Admin\FeatureController@changeStatus');
 
 
@@ -1030,10 +1030,10 @@ Route::group(['middleware' => 'App\Http\Middleware\DistributorMiddleware'], func
         Route::get('product-rating/', 'Distributor\ProductController@productRating');
 
         //Pages
-        Route::resource('pages', 'Admin\PageController', ['as' => 'admin']);
+        Route::resource('pages', 'Admin\PageController', ['as' => 'distributor']);
 
         // Products
-        Route::resource('products', 'Distributor\ProductController', ['as' => 'admin']);
+        Route::resource('products', 'Distributor\ProductController', ['as' => 'distributor']);
         Route::post('product-multiple-upload', 'Distributor\ProductController@multipleUpload', ['as' => 'admin']);
         Route::delete('delete-product-image/{id}', 'Distributor\ProductController@imageDestroy', ['as' => 'admin']);
         Route::post('store-product-stock', 'Distributor\ProductController@storeProductStock', ['as' => 'admin']);
@@ -1048,7 +1048,7 @@ Route::group(['middleware' => 'App\Http\Middleware\DistributorMiddleware'], func
         Route::get('product/availability', 'Distributor\ProductController@availability', ['as' => 'admin']);
         Route::get('product/availability/{site_code}', 'Distributor\ProductController@siteCode', ['as' => 'admin']);
 
-        Route::resource('vouchers', 'Admin\VoucherController', ['as' => 'admin']);
+        Route::resource('vouchers', 'Admin\VoucherController', ['as' => 'distributor']);
         Route::post('update-product-status', 'Admin\ProductController@updateProductStatus');
 
         //Penawaran
@@ -1063,7 +1063,7 @@ Route::group(['middleware' => 'App\Http\Middleware\DistributorMiddleware'], func
         Route::post('offers-item-remove', 'Admin\OffersController@removeOffersItem');
         Route::get('offers-detail/{id}', 'Admin\OffersController@detail_offers');
 
-        Route::resource('locations', 'Admin\LocationController', ['as' => 'admin']);
+        Route::resource('locations', 'Admin\LocationController', ['as' => 'distributor']);
 
         Route::get('ajax-search-product', 'Distributor\ProductController@searchListProduct');
         // User
@@ -1125,7 +1125,7 @@ Route::post('member/product-remove-from-cart', 'Member\ShoppingCartController@re
 Route::group(['prefix' => 'member', 'middleware' => 'App\Http\Middleware\MemberMiddleware'], function () {
 
     // Dashboard
-    Route::get('/', 'Member\PageController@dashboard')->name('member.dashboard');
+    Route::get('/', 'Member\PageController@dashboard');
     Route::get('dashboard', 'Member\PageController@dashboard')->name('member.dashboard');
 
     // User
@@ -1147,10 +1147,10 @@ Route::group(['prefix' => 'member', 'middleware' => 'App\Http\Middleware\MemberM
     Route::get('wishlist-detail/{product}', 'Member\WishlistController@detail');
 
     // Orders
-    Route::get('order', 'Member\OrderController@index')->name('transactions');
-    Route::post('create-order', 'Member\OrderController@store')->name('transactions');
-    Route::post('payment-upload', 'Member\OrderController@paymentUpload')->name('transactions');
-    Route::get('history', 'Member\OrderController@history')->name('transactions');
+    Route::get('order', 'Member\OrderController@index');
+    Route::post('create-order', 'Member\OrderController@store');
+    Route::post('payment-upload', 'Member\OrderController@paymentUpload');
+    Route::get('history', 'Member\OrderController@history');
     Route::get('order/search', 'Member\OrderController@search');
     Route::get('order-detail/{transaction}', 'Member\OrderController@detail');
     Route::get('invoice/{order_id}', 'Member\OrderController@invoice');

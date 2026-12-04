@@ -55,7 +55,7 @@
                                                data-name="{{$s->name}}"
                                                data-parent="{{$s->category_parent}}"
                                                data-status="{{$s->status}}"
-                                               data-update="{{ route('admin.post-categories.update',$s->id) }}"
+                                               data-update="{{ url('distributor/post-categories/'.$s->id) }}"
                                                data-icon="{{asset($s->icon ?? '')}}">Edit</a>
                                             <form action="{{ url('admin/post-categories/'.$s->id) }}" method="post" style="display: inline-block;" onsubmit="return confirm('Do you really delete Data?');">
                                                 @method('delete')
